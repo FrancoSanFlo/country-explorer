@@ -122,7 +122,7 @@
     "github": "GitHub",
     "buyMeCoffee": "Buy me a coffee",
     "copyright": "© {year} Country Explorer. All rights reserved.",
-    "madeWith": "Made with ❤️ by",
+    "madeWith": "Made by",
     "builtWith": "Built with Next.js 15 & React 19",
     "poweredBy": "Powered by REST Countries API"
   },
@@ -139,4 +139,3 @@
     "tryAgain": "Try Again"
   }
 }
-
