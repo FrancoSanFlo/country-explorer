@@ -27,6 +27,14 @@ export default async function sitemap() {
       priority: 0.9,
     });
 
+    // Country comparison page
+    localeUrls.push({
+      url: `${baseUrl}/${locale}/compare`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    });
+
     // Individual country pages
     countries.forEach((country) => {
       localeUrls.push({

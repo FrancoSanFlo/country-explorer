@@ -97,11 +97,11 @@ export const fetchCountriesByRegion = async (region) => {
         next: { revalidate: 3600 },
       }
     );
-    
+
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
-    
+
     const data = await response.json();
     return data
       .map((country) => ({
@@ -114,6 +114,62 @@ export const fetchCountriesByRegion = async (region) => {
       .sort((a, b) => a.name.localeCompare(b.name));
   } catch (error) {
     console.error("Error fetching countries by region:", error);
+    return [];
+  }
+};
+
+/**
+ * Fetches detailed information for country comparison
+ * @param {string} countryName - The country name to search for
+ * @returns {Promise<Object|null>} Country data for comparison
+ */
+export const fetchCountryForComparison = async (countryName) => {
+  try {
+    const response = await fetch(
+      `${API_BASE_URL}/name/${encodeURIComponent(countryName)}?fullText=true&fields=name,capital,region,subregion,population,area,flags,currencies,languages,continents`,
+      {
+        next: { revalidate: 3600 },
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const data = await response.json();
+    const country = data[0];
+
+    // Format data for comparison
+    return {
+      name: country.name.common,
+      flag: country.flags.svg || country.flags.png,
+      capital: country.capital?.[0] || "N/A",
+      region: country.region,
+      subregion: country.subregion,
+      population: country.population,
+      area: country.area,
+      continents: country.continents?.[0],
+      currencies: country.currencies ? Object.values(country.currencies) : [],
+      languages: country.languages ? Object.values(country.languages) : [],
+    };
+  } catch (error) {
+    console.error("Error fetching country for comparison:", error);
+    return null;
+  }
+};
+
+/**
+ * Fetches multiple countries for comparison
+ * @param {string[]} countryNames - Array of country names to compare
+ * @returns {Promise<Array>} Array of country data for comparison
+ */
+export const fetchCountriesForComparison = async (countryNames) => {
+  try {
+    const promises = countryNames.map(name => fetchCountryForComparison(name));
+    const results = await Promise.all(promises);
+    return results.filter(country => country !== null);
+  } catch (error) {
+    console.error("Error fetching countries for comparison:", error);
     return [];
   }
 };

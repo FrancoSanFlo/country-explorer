@@ -10,6 +10,7 @@
   "topbar": {
     "home": "Home",
     "countries": "Countries",
+    "compare": "Compare",
     "buyMeCoffee": "Buy me a coffee",
     "languageSelector": "Language"
   },
@@ -137,5 +138,36 @@
     "error": "Error",
     "notFound": "Not Found",
     "tryAgain": "Try Again"
+  },
+  "compare": {
+    "title": "Country Comparison Tool",
+    "description": "Compare countries side by side. Discover population, area, currency, and language differences between nations.",
+    "subtitle": "Select two countries to compare their statistics, geography, and culture",
+    "selectFirst": "Select first country",
+    "selectSecond": "Select second country",
+    "vs": "vs",
+    "clearSelection": "Clear Selection",
+    "viewComparison": "View Comparison",
+    "loading": "Loading comparison data...",
+    "errorLoading": "Error loading country data. Please try again.",
+    "selectCountries": "Select Countries to Compare",
+    "selectCountriesDesc": "Choose two countries from the dropdown menus above to start comparing them.",
+    "selectAnother": "Select Another Country",
+    "selectAnotherDesc": "Select one more country to begin the comparison.",
+    "noCountries": "No countries found",
+    "comparisonTitle": "{country1} vs {country2}",
+    "basicInfo": "Basic Information",
+    "capital": "Capital",
+    "region": "Region",
+    "continent": "Continent",
+    "statistics": "Statistics",
+    "population": "Population",
+    "area": "Area",
+    "populationDensity": "Population Density",
+    "economy": "Economy",
+    "currencies": "Currencies",
+    "languages": "Languages",
+    "officialLanguages": "Official Languages",
+    "higherValue": "Higher value highlighted"
   }
 }

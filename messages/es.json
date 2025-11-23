@@ -10,6 +10,7 @@
   "topbar": {
     "home": "Inicio",
     "countries": "Países",
+    "compare": "Comparar",
     "buyMeCoffee": "Invítame un café",
     "languageSelector": "Idioma"
   },
@@ -137,5 +138,36 @@
     "error": "Error",
     "notFound": "No Encontrado",
     "tryAgain": "Intentar de Nuevo"
+  },
+  "compare": {
+    "title": "Herramienta de Comparación de Países",
+    "description": "Compara países lado a lado. Descubre diferencias en población, área, moneda e idiomas entre naciones.",
+    "subtitle": "Selecciona dos países para comparar sus estadísticas, geografía y cultura",
+    "selectFirst": "Seleccionar primer país",
+    "selectSecond": "Seleccionar segundo país",
+    "vs": "vs",
+    "clearSelection": "Limpiar Selección",
+    "viewComparison": "Ver Comparación",
+    "loading": "Cargando datos de comparación...",
+    "errorLoading": "Error al cargar los datos del país. Por favor intenta de nuevo.",
+    "selectCountries": "Selecciona Países para Comparar",
+    "selectCountriesDesc": "Elige dos países de los menús desplegables de arriba para comenzar la comparación.",
+    "selectAnother": "Selecciona Otro País",
+    "selectAnotherDesc": "Selecciona un país más para comenzar la comparación.",
+    "noCountries": "No se encontraron países",
+    "comparisonTitle": "{country1} vs {country2}",
+    "basicInfo": "Información Básica",
+    "capital": "Capital",
+    "region": "Región",
+    "continent": "Continente",
+    "statistics": "Estadísticas",
+    "population": "Población",
+    "area": "Área",
+    "populationDensity": "Densidad de Población",
+    "economy": "Economía",
+    "currencies": "Monedas",
+    "languages": "Idiomas",
+    "officialLanguages": "Idiomas Oficiales",
+    "higherValue": "Valor más alto resaltado"
   }
 }
