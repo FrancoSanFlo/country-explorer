@@ -4,11 +4,11 @@
 
 @layer base {
   :root {
-    --gradient-start: #d97706;
-    --gradient-middle: #f97316;
-    --gradient-end: #eab308;
-    --accent-primary: #d97706;
-    --accent-secondary: #f97316;
+    --gradient-start: #374151;
+    --gradient-middle: #6b7280;
+    --gradient-end: #9ca3af;
+    --accent-primary: #374151;
+    --accent-secondary: #6b7280;
   }
 
   html {
@@ -16,7 +16,7 @@
   }
 
   body {
-    @apply bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50;
+    @apply bg-white;
     min-height: 100vh;
   }
 }
@@ -24,95 +24,89 @@
 @layer components {
   .btn-primary {
     @apply inline-flex items-center justify-center px-6 py-3
-           bg-gradient-to-r from-amber-600 via-orange-600 to-yellow-600
-           text-white font-semibold rounded-xl shadow-lg
-           hover:shadow-2xl hover:scale-105
-           transition-all duration-300 ease-out
-           focus:outline-none focus:ring-4 focus:ring-orange-300;
+           bg-gray-900 text-white font-medium rounded-lg
+           hover:bg-gray-800
+           transition-colors duration-200 ease-out
+           focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2;
   }
 
   .btn-secondary {
     @apply inline-flex items-center justify-center px-6 py-3
-           bg-white text-amber-600 font-semibold rounded-xl
-           border-2 border-amber-600 shadow-md
-           hover:bg-amber-50 hover:shadow-lg hover:scale-105
-           transition-all duration-300 ease-out
-           focus:outline-none focus:ring-4 focus:ring-amber-300;
+           bg-white text-gray-900 font-medium rounded-lg
+           border border-gray-300
+           hover:bg-gray-50
+           transition-colors duration-200 ease-out
+           focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2;
   }
 
   .card {
-    @apply bg-white rounded-2xl shadow-lg hover:shadow-2xl 
-           transition-all duration-300 ease-out
-           border border-gray-100;
+    @apply bg-white rounded-lg shadow-sm border border-gray-200
+           transition-shadow duration-200 ease-out;
   }
 
   .card-hover {
-    @apply card hover:scale-105 hover:-translate-y-2 cursor-pointer;
+    @apply card hover:shadow-md cursor-pointer;
   }
 
   .gradient-text {
-    @apply bg-clip-text text-transparent
-           bg-gradient-to-r from-amber-600 via-orange-600 to-yellow-600;
+    @apply text-gray-900;
   }
 
   .section-title {
-    @apply text-4xl md:text-5xl lg:text-6xl font-extrabold 
-           gradient-text text-center mb-8;
+    @apply text-3xl md:text-4xl lg:text-5xl font-bold
+           text-gray-900 text-center mb-12;
   }
 
   .input-field {
-    @apply w-full px-4 py-3 bg-white border-2 border-gray-200
-           rounded-xl shadow-sm
-           focus:border-amber-500 focus:ring-4 focus:ring-amber-200
+    @apply w-full px-4 py-3 bg-white border border-gray-300
+           rounded-lg
+           focus:border-gray-500 focus:ring-2 focus:ring-gray-200
            focus:outline-none
            transition-all duration-200;
   }
 }
 
 @layer utilities {
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
-  }
-
-  .animate-pulse-slow {
-    animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
   }
 
   .text-shadow {
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
   }
 
   .glass-effect {
-    @apply bg-white bg-opacity-80 backdrop-blur-lg;
+    @apply bg-white bg-opacity-95 backdrop-blur-sm;
   }
 }
 
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0px);
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
   }
-  50% {
-    transform: translateY(-20px);
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: #f9fafb;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #d97706, #f97316);
-  border-radius: 10px;
+  background: #d1d5db;
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(to bottom, #b45309, #ea580c);
+  background: #9ca3af;
 }
 
 /* Loading animation */

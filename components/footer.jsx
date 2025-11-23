@@ -24,19 +24,19 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-gradient-to-br from-gray-900 via-amber-900 to-orange-900 text-white mt-auto">
+    <footer className="bg-primary-900 text-white mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Main Footer Content */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
           {/* Brand Section */}
           <div className="lg:col-span-1">
-            <div className="flex items-center space-x-2 mb-4">
-              <div className="w-10 h-10 bg-gradient-to-br from-amber-400 to-orange-600 rounded-xl flex items-center justify-center">
-                <span className="text-2xl">🌍</span>
+            <div className="flex items-center space-x-3 mb-4">
+              <div className="w-8 h-8 bg-white bg-opacity-10 rounded-lg flex items-center justify-center">
+                <span className="text-lg">🌍</span>
               </div>
-              <span className="text-xl font-bold">{t('brand')}</span>
+              <span className="text-lg font-semibold">{t('brand')}</span>
             </div>
-            <p className="text-gray-300 text-sm leading-relaxed">
+            <p className="text-primary-300 text-sm leading-relaxed">
               {t('description')}
             </p>
             <div className="mt-4 flex space-x-3">
@@ -44,7 +44,7 @@ export default function Footer() {
                 href="https://github.com/FrancoSanFlo/country-explorer"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 bg-white bg-opacity-10 hover:bg-opacity-20 rounded-lg flex items-center justify-center transition-all duration-200 hover:scale-110"
+                className="w-9 h-9 bg-white bg-opacity-10 hover:bg-accent-600 rounded-md flex items-center justify-center transition-colors duration-200"
                 aria-label="GitHub"
               >
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -56,17 +56,14 @@ export default function Footer() {
 
           {/* Explore Links */}
           <div>
-            <h3 className="text-lg font-bold mb-4">{t('explore')}</h3>
+            <h3 className="text-base font-semibold mb-4">{t('explore')}</h3>
             <ul className="space-y-2">
               {footerLinks.explore.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-gray-300 hover:text-white transition-colors text-sm flex items-center group"
+                    className="text-primary-300 hover:text-accent-300 transition-colors text-sm"
                   >
-                    <svg className="w-4 h-4 mr-2 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
                     {link.label}
                   </Link>
                 </li>
@@ -76,7 +73,7 @@ export default function Footer() {
 
           {/* Resources Links */}
           <div>
-            <h3 className="text-lg font-bold mb-4">{t('resources')}</h3>
+            <h3 className="text-base font-semibold mb-4">{t('resources')}</h3>
             <ul className="space-y-2">
               {footerLinks.resources.map((link) => (
                 <li key={link.href}>
@@ -84,11 +81,8 @@ export default function Footer() {
                     href={link.href}
                     target={link.external ? "_blank" : undefined}
                     rel={link.external ? "noopener noreferrer" : undefined}
-                    className="text-gray-300 hover:text-white transition-colors text-sm flex items-center group"
+                    className="text-primary-300 hover:text-accent-300 transition-colors text-sm"
                   >
-                    <svg className="w-4 h-4 mr-2 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
                     {link.label}
                   </Link>
                 </li>
@@ -98,7 +92,7 @@ export default function Footer() {
 
           {/* Connect Links */}
           <div>
-            <h3 className="text-lg font-bold mb-4">{t('connect')}</h3>
+            <h3 className="text-base font-semibold mb-4">{t('connect')}</h3>
             <ul className="space-y-2">
               {footerLinks.connect.map((link) => (
                 <li key={link.href}>
@@ -106,11 +100,8 @@ export default function Footer() {
                     href={link.href}
                     target={link.external ? "_blank" : undefined}
                     rel={link.external ? "noopener noreferrer" : undefined}
-                    className="text-gray-300 hover:text-white transition-colors text-sm flex items-center group"
+                    className="text-primary-300 hover:text-accent-300 transition-colors text-sm"
                   >
-                    <svg className="w-4 h-4 mr-2 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
                     {link.label}
                   </Link>
                 </li>
@@ -122,7 +113,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-white border-opacity-10">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <div className="text-sm text-gray-300 text-center md:text-left">
+            <div className="text-sm text-primary-300 text-center md:text-left">
               <p>
                 {t('copyright', { year: currentYear })}
               </p>
@@ -132,14 +123,14 @@ export default function Footer() {
                   href="https://github.com/FrancoSanFlo"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-amber-400 hover:text-amber-300 font-semibold transition-colors"
+                  className="text-white hover:text-primary-200 font-medium transition-colors"
                 >
                   Franco Sánchez
                 </Link>
               </p>
             </div>
 
-            <div className="flex items-center gap-4 text-sm text-gray-300">
+            <div className="flex items-center gap-4 text-sm text-primary-300">
               <span>{t('builtWith')}</span>
               <span className="hidden md:inline">•</span>
               <span>{t('poweredBy')}</span>

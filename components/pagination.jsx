@@ -69,7 +69,7 @@ export default function Pagination({ currentPage, allCountries, setCurrentPage, 
     <div className="flex flex-col items-center gap-6 mt-8">
       {/* Page info */}
       <div className="text-center">
-        <p className="text-gray-600">
+        <p className="text-primary-600 text-sm">
           {t('page', { current: currentPage, total: totalPages })}
         </p>
       </div>
@@ -80,10 +80,10 @@ export default function Pagination({ currentPage, allCountries, setCurrentPage, 
         <button
           onClick={handlePrevious}
           disabled={!hasPrevPage}
-          className={`p-3 rounded-lg font-medium transition-all duration-200 ${
+          className={`p-2 rounded-md font-medium transition-colors duration-200 ${
             hasPrevPage
-              ? "bg-white text-amber-600 border-2 border-amber-600 hover:bg-amber-50 shadow-md hover:shadow-lg"
-              : "bg-gray-100 text-gray-400 cursor-not-allowed border-2 border-gray-200"
+              ? "bg-white text-primary-700 border border-primary-300 hover:bg-accent-50"
+              : "bg-primary-50 text-primary-400 cursor-not-allowed border border-primary-200"
           }`}
           aria-label={t('previous')}
         >
@@ -96,17 +96,17 @@ export default function Pagination({ currentPage, allCountries, setCurrentPage, 
         <div className="flex items-center gap-2">
           {getPageNumbers().map((pageNum, index) => (
             pageNum === '...' ? (
-              <span key={`ellipsis-${index}`} className="px-3 py-2 text-gray-400">
+              <span key={`ellipsis-${index}`} className="px-3 py-2 text-primary-400">
                 ...
               </span>
             ) : (
               <button
                 key={pageNum}
                 onClick={() => handlePageClick(pageNum)}
-                className={`min-w-[44px] px-4 py-2 rounded-lg font-medium transition-all duration-200 ${
+                className={`min-w-[44px] px-4 py-2 rounded-md font-medium transition-colors duration-200 ${
                   currentPage === pageNum
-                    ? "bg-gradient-to-r from-amber-600 to-orange-600 text-white shadow-lg scale-110"
-                    : "bg-white text-gray-700 border-2 border-gray-200 hover:border-amber-300 hover:bg-amber-50 shadow-sm hover:shadow-md"
+                    ? "bg-accent-600 text-white"
+                    : "bg-white text-primary-700 border border-primary-200 hover:border-accent-400 hover:bg-accent-50"
                 }`}
                 aria-label={t('goToPage', { page: pageNum })}
                 aria-current={currentPage === pageNum ? "page" : undefined}
@@ -121,10 +121,10 @@ export default function Pagination({ currentPage, allCountries, setCurrentPage, 
         <button
           onClick={handleNext}
           disabled={!hasNextPage}
-          className={`p-3 rounded-lg font-medium transition-all duration-200 ${
+          className={`p-2 rounded-md font-medium transition-colors duration-200 ${
             hasNextPage
-              ? "bg-white text-amber-600 border-2 border-amber-600 hover:bg-amber-50 shadow-md hover:shadow-lg"
-              : "bg-gray-100 text-gray-400 cursor-not-allowed border-2 border-gray-200"
+              ? "bg-white text-primary-700 border border-primary-300 hover:bg-accent-50"
+              : "bg-primary-50 text-primary-400 cursor-not-allowed border border-primary-200"
           }`}
           aria-label={t('next')}
         >

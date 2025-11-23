@@ -64,7 +64,7 @@ export default function CountriesClient({ initialCountries, locale }) {
           <h1 className="section-title">
             {t('title')}
           </h1>
-          <p className="text-xl text-gray-600 mt-4">
+          <p className="text-lg text-primary-600 mt-4">
             {t('subtitle', { count: filteredCountries.length })}
           </p>
         </div>
@@ -74,7 +74,7 @@ export default function CountriesClient({ initialCountries, locale }) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Search */}
             <div>
-              <label htmlFor="search" className="block text-sm font-semibold text-gray-700 mb-2">
+              <label htmlFor="search" className="block text-sm font-medium text-primary-700 mb-2">
                 {t('searchLabel')}
               </label>
               <input
@@ -89,7 +89,7 @@ export default function CountriesClient({ initialCountries, locale }) {
 
             {/* Region Filter */}
             <div>
-              <label htmlFor="region" className="block text-sm font-semibold text-gray-700 mb-2">
+              <label htmlFor="region" className="block text-sm font-medium text-primary-700 mb-2">
                 {t('filterLabel')}
               </label>
               <select
@@ -110,11 +110,11 @@ export default function CountriesClient({ initialCountries, locale }) {
           {/* Active Filters */}
           {(selectedRegion !== "All" || searchQuery) && (
             <div className="mt-4 flex flex-wrap gap-2 items-center">
-              <span className="text-sm font-semibold text-gray-600">{t('activeFilters')}</span>
+              <span className="text-sm font-medium text-primary-600">{t('activeFilters')}</span>
               {selectedRegion !== "All" && (
                 <button
                   onClick={() => setSelectedRegion("All")}
-                  className="inline-flex items-center px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-sm font-medium hover:bg-indigo-200 transition-colors"
+                  className="inline-flex items-center px-3 py-1 bg-primary-100 text-primary-800 rounded-full text-sm font-medium hover:bg-primary-200 transition-colors"
                 >
                   {REGIONS.find(r => r.value === selectedRegion)?.label}
                   <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -125,7 +125,7 @@ export default function CountriesClient({ initialCountries, locale }) {
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}
-                  className="inline-flex items-center px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-medium hover:bg-purple-200 transition-colors"
+                  className="inline-flex items-center px-3 py-1 bg-primary-100 text-primary-800 rounded-full text-sm font-medium hover:bg-primary-200 transition-colors"
                 >
                   "{searchQuery}"
                   <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -139,7 +139,7 @@ export default function CountriesClient({ initialCountries, locale }) {
 
         {/* Results count */}
         <div className="mb-6 text-center">
-          <p className="text-gray-600">
+          <p className="text-primary-600 text-sm">
             {t('showing', { current: countries.length, total: filteredCountries.length })}
           </p>
         </div>
@@ -167,8 +167,8 @@ export default function CountriesClient({ initialCountries, locale }) {
         ) : (
           <div className="text-center py-16">
             <div className="text-6xl mb-4">🔍</div>
-            <h3 className="text-2xl font-bold text-gray-800 mb-2">{t('noCountriesFound')}</h3>
-            <p className="text-gray-600 mb-6">
+            <h3 className="text-2xl font-bold text-primary-900 mb-2">{t('noCountriesFound')}</h3>
+            <p className="text-primary-600 mb-6">
               {t('tryAdjusting')}
             </p>
             <button

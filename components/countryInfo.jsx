@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl';
 export default function CountryInfo({ countryData, locale }) {
   const t = useTranslations('countryDetails');
   if (!countryData || countryData.length === 0) {
-    return <p className="text-gray-600">{t('notAvailable')}</p>;
+    return <p className="text-primary-600">{t('notAvailable')}</p>;
   }
 
   const country = countryData[0];
@@ -18,7 +18,7 @@ export default function CountryInfo({ countryData, locale }) {
   return (
     <div className="space-y-6">
       {/* Flag */}
-      <div className="relative w-full h-64 rounded-xl overflow-hidden shadow-lg border-4 border-white">
+      <div className="relative w-full h-64 rounded-lg overflow-hidden border border-primary-200">
         <Image
           src={country.flags.svg || country.flags.png}
           alt={`Flag of ${country.name.common}`}
@@ -29,7 +29,7 @@ export default function CountryInfo({ countryData, locale }) {
       </div>
 
       {/* Basic Info */}
-      <div className="space-y-4">
+      <div className="space-y-3">
         <InfoRow
           icon={
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -39,7 +39,6 @@ export default function CountryInfo({ countryData, locale }) {
           }
           label={t('capital')}
           value={country.capital?.[0] || t('notAvailable')}
-          color="amber"
         />
 
         <InfoRow
@@ -50,7 +49,6 @@ export default function CountryInfo({ countryData, locale }) {
           }
           label={t('population')}
           value={formatNumber(country.population)}
-          color="orange"
         />
 
         <InfoRow
@@ -61,7 +59,6 @@ export default function CountryInfo({ countryData, locale }) {
           }
           label={t('area')}
           value={country.area ? `${formatNumber(country.area)} km²` : t('notAvailable')}
-          color="yellow"
         />
 
         <InfoRow
@@ -72,28 +69,27 @@ export default function CountryInfo({ countryData, locale }) {
           }
           label={t('region')}
           value={`${country.region}${country.subregion ? ` - ${country.subregion}` : ""}`}
-          color="blue"
         />
       </div>
 
       {/* Currencies */}
       {country.currencies && Object.keys(country.currencies).length > 0 && (
-        <div className="pt-6 border-t border-gray-200">
-          <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center">
-            <svg className="w-5 h-5 mr-2 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div className="pt-6 border-t border-primary-200">
+          <h3 className="text-base font-semibold text-primary-900 mb-4 flex items-center">
+            <svg className="w-5 h-5 mr-2 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             {t('currencies')}
           </h3>
           <div className="space-y-3">
             {Object.entries(country.currencies).map(([code, { name, symbol }]) => (
-              <div key={code} className="bg-gradient-to-r from-green-50 to-emerald-50 p-4 rounded-lg border border-green-200">
+              <div key={code} className="bg-primary-50 p-4 rounded-lg border border-primary-200">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-semibold text-gray-900">{name}</p>
-                    <p className="text-sm text-gray-600">{t('currencyCode')}: {code}</p>
+                    <p className="font-medium text-primary-900">{name}</p>
+                    <p className="text-sm text-primary-600">{t('currencyCode')}: {code}</p>
                   </div>
-                  <div className="text-2xl font-bold text-green-600">{symbol}</div>
+                  <div className="text-2xl font-semibold text-primary-700">{symbol}</div>
                 </div>
               </div>
             ))}
@@ -103,9 +99,9 @@ export default function CountryInfo({ countryData, locale }) {
 
       {/* Languages */}
       {country.languages && Object.keys(country.languages).length > 0 && (
-        <div className="pt-6 border-t border-gray-200">
-          <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center">
-            <svg className="w-5 h-5 mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div className="pt-6 border-t border-primary-200">
+          <h3 className="text-base font-semibold text-primary-900 mb-4 flex items-center">
+            <svg className="w-5 h-5 mr-2 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
             </svg>
             {t('languages')}
@@ -114,7 +110,7 @@ export default function CountryInfo({ countryData, locale }) {
             {Object.values(country.languages).map((language, index) => (
               <span
                 key={index}
-                className="px-4 py-2 bg-gradient-to-r from-amber-50 to-orange-50 text-amber-700 rounded-full text-sm font-semibold border border-amber-200"
+                className="px-3 py-1.5 bg-primary-100 text-primary-700 rounded-full text-sm font-medium border border-primary-200"
               >
                 {language}
               </span>
@@ -126,22 +122,15 @@ export default function CountryInfo({ countryData, locale }) {
   );
 }
 
-function InfoRow({ icon, label, value, color }) {
-  const colorClasses = {
-    amber: "text-amber-600 bg-amber-50",
-    orange: "text-orange-600 bg-orange-50",
-    yellow: "text-yellow-600 bg-yellow-50",
-    blue: "text-blue-600 bg-blue-50",
-  };
-
+function InfoRow({ icon, label, value }) {
   return (
-    <div className="flex items-center p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
-      <div className={`p-2 rounded-lg ${colorClasses[color]}`}>
+    <div className="flex items-center p-4 bg-accent-50 rounded-lg border border-accent-100">
+      <div className="p-2 rounded-md bg-accent-100 text-accent-600">
         {icon}
       </div>
       <div className="ml-4 flex-1">
-        <p className="text-sm font-medium text-gray-600">{label}</p>
-        <p className="text-lg font-bold text-gray-900">{value}</p>
+        <p className="text-sm font-medium text-primary-600">{label}</p>
+        <p className="text-base font-semibold text-primary-900">{value}</p>
       </div>
     </div>
   );

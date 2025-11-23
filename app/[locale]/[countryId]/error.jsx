@@ -11,12 +11,12 @@ export default function Error({ error, reset }) {
     <div className="min-h-screen flex items-center justify-center px-4">
       <div className="max-w-md w-full text-center">
         <div className="text-6xl mb-6">❌</div>
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">
+        <h1 className="text-3xl font-bold text-primary-900 mb-4">
           {locale === 'es' ? 'Algo salió mal' : 'Something went wrong'}
         </h1>
-        <p className="text-gray-600 mb-8">
-          {locale === 'es' 
-            ? 'Ocurrió un error al cargar la información del país.' 
+        <p className="text-primary-600 mb-8">
+          {locale === 'es'
+            ? 'Ocurrió un error al cargar la información del país.'
             : 'There was an error loading the country information.'}
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
