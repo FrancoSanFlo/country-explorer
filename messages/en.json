@@ -11,6 +11,8 @@
     "home": "Home",
     "countries": "Countries",
     "compare": "Compare",
+    "quiz": "Quiz",
+    "rankings": "Rankings",
     "buyMeCoffee": "Buy me a coffee",
     "languageSelector": "Language"
   },
@@ -28,7 +30,8 @@
       "startExploring": "🔍 Start Exploring",
       "loadingCountries": "Loading countries...",
       "browseAll": "Browse All Countries",
-      "learnMore": "Learn More"
+      "learnMore": "Learn More",
+      "playQuiz": "Play Quiz"
     },
     "features": {
       "title": "Powerful Features",
@@ -138,6 +141,42 @@
     "error": "Error",
     "notFound": "Not Found",
     "tryAgain": "Try Again"
+  },
+  "random": {
+    "surpriseMe": "Surprise Me!",
+    "loading": "Loading..."
+  },
+  "rankings": {
+    "title": "World Rankings Explorer",
+    "description": "Discover which countries lead the world in population, area, and density. Interactive charts and detailed statistics.",
+    "subtitle": "Explore the world's leading countries in different categories",
+    "population": "Population",
+    "area": "Area",
+    "density": "Density",
+    "populationTitle": "Top 10 Most Populated Countries",
+    "areaTitle": "Top 10 Largest Countries by Area",
+    "densityTitle": "Top 10 Most Densely Populated Countries",
+    "detailedList": "Detailed Rankings",
+    "backHome": "Back to Home"
+  },
+  "quiz": {
+    "title": "Flag Quiz Challenge",
+    "description": "Test your geography knowledge! Guess the country by its flag and compete for the best score.",
+    "subtitle": "Can you identify these flags?",
+    "whichCountry": "Which country does this flag belong to?",
+    "question": "Question",
+    "score": "Score",
+    "loading": "Loading quiz...",
+    "gameOver": "Game Over!",
+    "perfect": "Perfect! You're a geography expert! 🏆",
+    "excellent": "Excellent work! Keep it up! 🌟",
+    "good": "Good job! You know your flags! 👍",
+    "notBad": "Not bad! Practice makes perfect! 💪",
+    "keepTrying": "Keep trying! You'll get better! 🎯",
+    "percentage": "Accuracy",
+    "bestStreak": "Best Streak",
+    "playAgain": "Play Again",
+    "backHome": "Back to Home"
   },
   "compare": {
     "title": "Country Comparison Tool",

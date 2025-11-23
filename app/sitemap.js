@@ -35,6 +35,22 @@ export default async function sitemap() {
       priority: 0.8,
     });
 
+    // Quiz page
+    localeUrls.push({
+      url: `${baseUrl}/${locale}/quiz`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    });
+
+    // Rankings page
+    localeUrls.push({
+      url: `${baseUrl}/${locale}/rankings`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    });
+
     // Individual country pages
     countries.forEach((country) => {
       localeUrls.push({

@@ -11,6 +11,8 @@
     "home": "Inicio",
     "countries": "Países",
     "compare": "Comparar",
+    "quiz": "Quiz",
+    "rankings": "Rankings",
     "buyMeCoffee": "Invítame un café",
     "languageSelector": "Idioma"
   },
@@ -28,7 +30,8 @@
       "startExploring": "🔍 Comienza a Explorar",
       "loadingCountries": "Cargando países...",
       "browseAll": "Explorar Todos los Países",
-      "learnMore": "Saber Más"
+      "learnMore": "Saber Más",
+      "playQuiz": "Jugar Quiz"
     },
     "features": {
       "title": "Características Poderosas",
@@ -138,6 +141,42 @@
     "error": "Error",
     "notFound": "No Encontrado",
     "tryAgain": "Intentar de Nuevo"
+  },
+  "random": {
+    "surpriseMe": "¡Sorpréndeme!",
+    "loading": "Cargando..."
+  },
+  "rankings": {
+    "title": "Explorador de Rankings Mundiales",
+    "description": "Descubre qué países lideran el mundo en población, área y densidad. Gráficos interactivos y estadísticas detalladas.",
+    "subtitle": "Explora los países líderes del mundo en diferentes categorías",
+    "population": "Población",
+    "area": "Área",
+    "density": "Densidad",
+    "populationTitle": "Top 10 Países Más Poblados",
+    "areaTitle": "Top 10 Países Más Grandes por Área",
+    "densityTitle": "Top 10 Países Más Densamente Poblados",
+    "detailedList": "Rankings Detallados",
+    "backHome": "Volver al Inicio"
+  },
+  "quiz": {
+    "title": "Desafío de Banderas",
+    "description": "¡Pon a prueba tu conocimiento de geografía! Adivina el país por su bandera y compite por la mejor puntuación.",
+    "subtitle": "¿Puedes identificar estas banderas?",
+    "whichCountry": "¿A qué país pertenece esta bandera?",
+    "question": "Pregunta",
+    "score": "Puntuación",
+    "loading": "Cargando quiz...",
+    "gameOver": "¡Juego Terminado!",
+    "perfect": "¡Perfecto! ¡Eres un experto en geografía! 🏆",
+    "excellent": "¡Excelente trabajo! ¡Sigue así! 🌟",
+    "good": "¡Buen trabajo! ¡Conoces tus banderas! 👍",
+    "notBad": "¡No está mal! ¡La práctica hace al maestro! 💪",
+    "keepTrying": "¡Sigue intentando! ¡Mejorarás! 🎯",
+    "percentage": "Precisión",
+    "bestStreak": "Mejor Racha",
+    "playAgain": "Jugar de Nuevo",
+    "backHome": "Volver al Inicio"
   },
   "compare": {
     "title": "Herramienta de Comparación de Países",

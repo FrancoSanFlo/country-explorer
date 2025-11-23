@@ -173,3 +173,85 @@ export const fetchCountriesForComparison = async (countryNames) => {
     return [];
   }
 };
+
+/**
+ * Fetches a random country from all countries
+ * @returns {Promise<string|null>} Random country name
+ */
+export const fetchRandomCountry = async () => {
+  try {
+    const countries = await fetchAllCountriesName();
+    if (countries.length === 0) return null;
+    
+    const randomIndex = Math.floor(Math.random() * countries.length);
+    return countries[randomIndex];
+  } catch (error) {
+    console.error("Error fetching random country:", error);
+    return null;
+  }
+};
+
+/**
+ * Fetches countries data for quiz (with flags)
+ * @param {number} count - Number of countries to fetch
+ * @returns {Promise<Array>} Array of countries with name and flag
+ */
+export const fetchCountriesForQuiz = async (count = 4) => {
+  try {
+    const response = await fetch(
+      `${API_BASE_URL}/all?fields=name,flags`,
+      {
+        next: { revalidate: 3600 },
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const data = await response.json();
+    
+    // Shuffle and get random countries
+    const shuffled = data.sort(() => 0.5 - Math.random());
+    return shuffled.slice(0, count).map(country => ({
+      name: country.name.common,
+      flag: country.flags.svg || country.flags.png,
+    }));
+  } catch (error) {
+    console.error("Error fetching countries for quiz:", error);
+    return [];
+  }
+};
+
+/**
+ * Fetches all countries for rankings with necessary data
+ * @returns {Promise<Array>} Array of countries with population, area, and flags
+ */
+export const fetchCountriesForRankings = async () => {
+  try {
+    const response = await fetch(
+      `${API_BASE_URL}/all?fields=name,population,area,flags`,
+      {
+        next: { revalidate: 3600 },
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const data = await response.json();
+    return data.map(country => ({
+      name: country.name.common,
+      population: country.population || 0,
+      area: country.area || 0,
+      flag: country.flags.svg || country.flags.png,
+      density: country.area && country.population 
+        ? Math.round(country.population / country.area) 
+        : 0,
+    }));
+  } catch (error) {
+    console.error("Error fetching countries for rankings:", error);
+    return [];
+  }
+};
