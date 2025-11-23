@@ -2,35 +2,31 @@
 
 import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { fetchCountriesFlags } from "../lib/data";
-import Spinner from "@/components/spinner";
 import CountryCard from "@/components/countryCard";
 import Pagination from "@/components/pagination";
+import { useTranslations } from 'next-intl';
 
 const PER_PAGE = 24;
-const REGIONS = ["All", "Africa", "Americas", "Asia", "Europe", "Oceania"];
 
-export default function Countries() {
+export default function CountriesClient({ initialCountries, locale }) {
+  const t = useTranslations('countries');
   const [currentPage, setCurrentPage] = useState(1);
   const [countries, setCountries] = useState([]);
-  const [allCountries, setAllCountries] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [selectedRegion, setSelectedRegion] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
 
-  useEffect(() => {
-    const loadCountries = async () => {
-      const data = await fetchCountriesFlags();
-      setAllCountries(data);
-      setLoading(false);
-    };
-    
-    loadCountries();
-  }, []);
-
+  const REGIONS = [
+    { value: "All", label: t('all') },
+    { value: "Africa", label: t('africa') },
+    { value: "Americas", label: t('americas') },
+    { value: "Asia", label: t('asia') },
+    { value: "Europe", label: t('europe') },
+    { value: "Oceania", label: t('oceania') },
+  ];
+  
   // Filter countries by region and search query
   const filteredCountries = useMemo(() => {
-    let filtered = allCountries;
+    let filtered = initialCountries;
     
     // Filter by region
     if (selectedRegion !== "All") {
@@ -46,7 +42,7 @@ export default function Countries() {
     }
     
     return filtered;
-  }, [allCountries, selectedRegion, searchQuery]);
+  }, [initialCountries, selectedRegion, searchQuery]);
 
   // Paginate filtered countries
   useEffect(() => {
@@ -60,24 +56,16 @@ export default function Countries() {
     setCurrentPage(1);
   }, [selectedRegion, searchQuery]);
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center">
-        <Spinner />
-      </div>
-    );
-  }
-
   return (
     <div className="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
           <h1 className="section-title">
-            Explore All Countries
+            {t('title')}
           </h1>
           <p className="text-xl text-gray-600 mt-4">
-            Discover {filteredCountries.length} countries around the world
+            {t('subtitle', { count: filteredCountries.length })}
           </p>
         </div>
 
@@ -87,12 +75,12 @@ export default function Countries() {
             {/* Search */}
             <div>
               <label htmlFor="search" className="block text-sm font-semibold text-gray-700 mb-2">
-                🔍 Search Countries
+                {t('searchLabel')}
               </label>
               <input
                 id="search"
                 type="text"
-                placeholder="Search by name or capital..."
+                placeholder={t('searchPlaceholder')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="input-field"
@@ -102,7 +90,7 @@ export default function Countries() {
             {/* Region Filter */}
             <div>
               <label htmlFor="region" className="block text-sm font-semibold text-gray-700 mb-2">
-                🌍 Filter by Region
+                {t('filterLabel')}
               </label>
               <select
                 id="region"
@@ -111,8 +99,8 @@ export default function Countries() {
                 className="input-field cursor-pointer"
               >
                 {REGIONS.map((region) => (
-                  <option key={region} value={region}>
-                    {region}
+                  <option key={region.value} value={region.value}>
+                    {region.label}
                   </option>
                 ))}
               </select>
@@ -122,13 +110,13 @@ export default function Countries() {
           {/* Active Filters */}
           {(selectedRegion !== "All" || searchQuery) && (
             <div className="mt-4 flex flex-wrap gap-2 items-center">
-              <span className="text-sm font-semibold text-gray-600">Active filters:</span>
+              <span className="text-sm font-semibold text-gray-600">{t('activeFilters')}</span>
               {selectedRegion !== "All" && (
                 <button
                   onClick={() => setSelectedRegion("All")}
                   className="inline-flex items-center px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-sm font-medium hover:bg-indigo-200 transition-colors"
                 >
-                  {selectedRegion}
+                  {REGIONS.find(r => r.value === selectedRegion)?.label}
                   <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                   </svg>
@@ -152,8 +140,7 @@ export default function Countries() {
         {/* Results count */}
         <div className="mb-6 text-center">
           <p className="text-gray-600">
-            Showing <span className="font-bold text-indigo-600">{countries.length}</span> of{" "}
-            <span className="font-bold text-indigo-600">{filteredCountries.length}</span> countries
+            {t('showing', { current: countries.length, total: filteredCountries.length })}
           </p>
         </div>
 
@@ -162,7 +149,7 @@ export default function Countries() {
           <>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mb-12">
               {countries.map((country) => (
-                <CountryCard key={country.name} country={country} />
+                <CountryCard key={country.name} country={country} locale={locale} />
               ))}
             </div>
 
@@ -173,15 +160,16 @@ export default function Countries() {
                 allCountries={filteredCountries}
                 setCurrentPage={setCurrentPage}
                 perPage={PER_PAGE}
+                locale={locale}
               />
             )}
           </>
         ) : (
           <div className="text-center py-16">
             <div className="text-6xl mb-4">🔍</div>
-            <h3 className="text-2xl font-bold text-gray-800 mb-2">No countries found</h3>
+            <h3 className="text-2xl font-bold text-gray-800 mb-2">{t('noCountriesFound')}</h3>
             <p className="text-gray-600 mb-6">
-              Try adjusting your search or filters
+              {t('tryAdjusting')}
             </p>
             <button
               onClick={() => {
@@ -190,21 +178,22 @@ export default function Countries() {
               }}
               className="btn-primary"
             >
-              Clear All Filters
+              {t('clearFilters')}
             </button>
           </div>
         )}
 
         {/* Back to Home */}
         <div className="flex justify-center mt-12">
-          <Link href="/" className="btn-secondary">
+          <Link href={`/${locale}`} className="btn-secondary">
             <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
-            Back to Home
+            {t('backToHome')}
           </Link>
         </div>
       </div>
     </div>
   );
 }
+

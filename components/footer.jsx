@@ -1,39 +1,43 @@
+"use client";
+
 import Link from "next/link";
+import { useTranslations, useLocale } from 'next-intl';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const t = useTranslations('footer');
+  const locale = useLocale();
 
   const footerLinks = {
     explore: [
-      { label: "All Countries", href: "/countries" },
-      { label: "Home", href: "/" },
+      { label: t('allCountries'), href: `/${locale}/countries` },
+      { label: t('home'), href: `/${locale}` },
     ],
     resources: [
-      { label: "REST Countries API", href: "https://restcountries.com", external: true },
-      { label: "OpenStreetMap", href: "https://www.openstreetmap.org", external: true },
+      { label: t('restCountriesApi'), href: "https://restcountries.com", external: true },
+      { label: t('openStreetMap'), href: "https://www.openstreetmap.org", external: true },
     ],
     connect: [
-      { label: "GitHub", href: "https://github.com/FrancoSanFlo/country-explorer", external: true },
-      { label: "Buy me a coffee", href: "https://buymeacoffee.com/francosanchez", external: true },
+      { label: t('github'), href: "https://github.com/FrancoSanFlo/country-explorer", external: true },
+      { label: t('buyMeCoffee'), href: "https://buymeacoffee.com/francosanchez", external: true },
     ],
   };
 
   return (
-    <footer className="bg-gradient-to-br from-gray-900 via-indigo-900 to-purple-900 text-white mt-auto">
+    <footer className="bg-gradient-to-br from-gray-900 via-amber-900 to-orange-900 text-white mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Main Footer Content */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
           {/* Brand Section */}
           <div className="lg:col-span-1">
             <div className="flex items-center space-x-2 mb-4">
-              <div className="w-10 h-10 bg-gradient-to-br from-indigo-400 to-purple-600 rounded-xl flex items-center justify-center">
+              <div className="w-10 h-10 bg-gradient-to-br from-amber-400 to-orange-600 rounded-xl flex items-center justify-center">
                 <span className="text-2xl">🌍</span>
               </div>
-              <span className="text-xl font-bold">Country Explorer</span>
+              <span className="text-xl font-bold">{t('brand')}</span>
             </div>
             <p className="text-gray-300 text-sm leading-relaxed">
-              Discover the world with detailed information about every country, 
-              interactive maps, and comprehensive data.
+              {t('description')}
             </p>
             <div className="mt-4 flex space-x-3">
               <Link
@@ -52,7 +56,7 @@ export default function Footer() {
 
           {/* Explore Links */}
           <div>
-            <h3 className="text-lg font-bold mb-4">Explore</h3>
+            <h3 className="text-lg font-bold mb-4">{t('explore')}</h3>
             <ul className="space-y-2">
               {footerLinks.explore.map((link) => (
                 <li key={link.href}>
@@ -72,7 +76,7 @@ export default function Footer() {
 
           {/* Resources Links */}
           <div>
-            <h3 className="text-lg font-bold mb-4">Resources</h3>
+            <h3 className="text-lg font-bold mb-4">{t('resources')}</h3>
             <ul className="space-y-2">
               {footerLinks.resources.map((link) => (
                 <li key={link.href}>
@@ -94,7 +98,7 @@ export default function Footer() {
 
           {/* Connect Links */}
           <div>
-            <h3 className="text-lg font-bold mb-4">Connect</h3>
+            <h3 className="text-lg font-bold mb-4">{t('connect')}</h3>
             <ul className="space-y-2">
               {footerLinks.connect.map((link) => (
                 <li key={link.href}>
@@ -120,15 +124,15 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="text-sm text-gray-300 text-center md:text-left">
               <p>
-                &copy; {currentYear} Country Explorer. All rights reserved.
+                {t('copyright', { year: currentYear })}
               </p>
               <p className="mt-1">
-                Made with ❤️ by{" "}
+                {t('madeWith')}{" "}
                 <Link
                   href="https://github.com/FrancoSanFlo"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-indigo-400 hover:text-indigo-300 font-semibold transition-colors"
+                  className="text-amber-400 hover:text-amber-300 font-semibold transition-colors"
                 >
                   Franco Sánchez
                 </Link>
@@ -136,9 +140,9 @@ export default function Footer() {
             </div>
 
             <div className="flex items-center gap-4 text-sm text-gray-300">
-              <span>Built with Next.js 15 & React 19</span>
+              <span>{t('builtWith')}</span>
               <span className="hidden md:inline">•</span>
-              <span>Powered by REST Countries API</span>
+              <span>{t('poweredBy')}</span>
             </div>
           </div>
         </div>

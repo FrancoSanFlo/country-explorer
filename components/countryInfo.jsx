@@ -1,14 +1,18 @@
-import Image from "next/image";
+"use client";
 
-export default function CountryInfo({ countryData }) {
+import Image from "next/image";
+import { useTranslations } from 'next-intl';
+
+export default function CountryInfo({ countryData, locale }) {
+  const t = useTranslations('countryDetails');
   if (!countryData || countryData.length === 0) {
-    return <p className="text-gray-600">No country data available</p>;
+    return <p className="text-gray-600">{t('notAvailable')}</p>;
   }
 
   const country = countryData[0];
 
   const formatNumber = (num) => {
-    return num?.toLocaleString() || "N/A";
+    return num?.toLocaleString(locale === 'es' ? 'es-ES' : 'en-US') || t('notAvailable');
   };
 
   return (
@@ -33,9 +37,9 @@ export default function CountryInfo({ countryData }) {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
           }
-          label="Capital"
-          value={country.capital?.[0] || "N/A"}
-          color="indigo"
+          label={t('capital')}
+          value={country.capital?.[0] || t('notAvailable')}
+          color="amber"
         />
 
         <InfoRow
@@ -44,9 +48,9 @@ export default function CountryInfo({ countryData }) {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
             </svg>
           }
-          label="Population"
+          label={t('population')}
           value={formatNumber(country.population)}
-          color="purple"
+          color="orange"
         />
 
         <InfoRow
@@ -55,9 +59,9 @@ export default function CountryInfo({ countryData }) {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
             </svg>
           }
-          label="Area"
-          value={country.area ? `${formatNumber(country.area)} km²` : "N/A"}
-          color="pink"
+          label={t('area')}
+          value={country.area ? `${formatNumber(country.area)} km²` : t('notAvailable')}
+          color="yellow"
         />
 
         <InfoRow
@@ -66,7 +70,7 @@ export default function CountryInfo({ countryData }) {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           }
-          label="Region"
+          label={t('region')}
           value={`${country.region}${country.subregion ? ` - ${country.subregion}` : ""}`}
           color="blue"
         />
@@ -79,7 +83,7 @@ export default function CountryInfo({ countryData }) {
             <svg className="w-5 h-5 mr-2 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
-            Currencies
+            {t('currencies')}
           </h3>
           <div className="space-y-3">
             {Object.entries(country.currencies).map(([code, { name, symbol }]) => (
@@ -87,7 +91,7 @@ export default function CountryInfo({ countryData }) {
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="font-semibold text-gray-900">{name}</p>
-                    <p className="text-sm text-gray-600">Code: {code}</p>
+                    <p className="text-sm text-gray-600">{t('currencyCode')}: {code}</p>
                   </div>
                   <div className="text-2xl font-bold text-green-600">{symbol}</div>
                 </div>
@@ -104,13 +108,13 @@ export default function CountryInfo({ countryData }) {
             <svg className="w-5 h-5 mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
             </svg>
-            Languages
+            {t('languages')}
           </h3>
           <div className="flex flex-wrap gap-2">
             {Object.values(country.languages).map((language, index) => (
               <span
                 key={index}
-                className="px-4 py-2 bg-gradient-to-r from-blue-50 to-indigo-50 text-blue-700 rounded-full text-sm font-semibold border border-blue-200"
+                className="px-4 py-2 bg-gradient-to-r from-amber-50 to-orange-50 text-amber-700 rounded-full text-sm font-semibold border border-amber-200"
               >
                 {language}
               </span>
@@ -124,9 +128,9 @@ export default function CountryInfo({ countryData }) {
 
 function InfoRow({ icon, label, value, color }) {
   const colorClasses = {
-    indigo: "text-indigo-600 bg-indigo-50",
-    purple: "text-purple-600 bg-purple-50",
-    pink: "text-pink-600 bg-pink-50",
+    amber: "text-amber-600 bg-amber-50",
+    orange: "text-orange-600 bg-orange-50",
+    yellow: "text-yellow-600 bg-yellow-50",
     blue: "text-blue-600 bg-blue-50",
   };
 

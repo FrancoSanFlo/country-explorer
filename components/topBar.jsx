@@ -1,22 +1,33 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
+import { useTranslations, useLocale } from 'next-intl';
 
 export default function TopBar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const t = useTranslations('topbar');
+  const locale = useLocale();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const isActive = (path) => {
-    if (path === "/") return pathname === "/";
-    return pathname.startsWith(path);
+    if (path === `/${locale}`) return pathname === `/${locale}` || pathname === '/';
+    return pathname.includes(path);
   };
 
   const navLinks = [
-    { href: "/", label: "Home", icon: "M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" },
-    { href: "/countries", label: "Countries", icon: "M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" },
+    { href: `/${locale}`, label: t('home'), icon: "M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" },
+    { href: `/${locale}/countries`, label: t('countries'), icon: "M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" },
   ];
+
+  const changeLanguage = (newLocale) => {
+    // Extraer la ruta sin el locale actual
+    const pathWithoutLocale = pathname.replace(`/${locale}`, '') || '/';
+    // Redirigir a la misma ruta pero con el nuevo locale
+    router.push(`/${newLocale}${pathWithoutLocale === '/' ? '' : pathWithoutLocale}`);
+  };
 
   return (
     <header className="sticky top-0 z-50 glass-effect border-b border-gray-200 shadow-lg">
@@ -24,7 +35,7 @@ export default function TopBar() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-2 group">
-            <div className="w-10 h-10 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow">
+            <div className="w-10 h-10 bg-gradient-to-br from-amber-600 to-orange-600 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow">
               <span className="text-2xl">🌍</span>
             </div>
             <span className="text-xl font-bold gradient-text hidden sm:block">
@@ -40,7 +51,7 @@ export default function TopBar() {
                 href={link.href}
                 className={`flex items-center px-4 py-2 rounded-lg font-medium transition-all duration-200 ${
                   isActive(link.href)
-                    ? "bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md"
+                    ? "bg-gradient-to-r from-amber-600 to-orange-600 text-white shadow-md"
                     : "text-gray-700 hover:bg-gray-100"
                 }`}
               >
@@ -52,8 +63,21 @@ export default function TopBar() {
             ))}
           </div>
 
-          {/* External Links */}
+          {/* Language Selector & External Links */}
           <div className="hidden md:flex items-center space-x-4">
+            {/* Language Selector */}
+            <div className="relative">
+              <select
+                value={locale}
+                onChange={(e) => changeLanguage(e.target.value)}
+                className="px-3 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg text-gray-700 font-medium transition-colors cursor-pointer border-2 border-transparent focus:border-amber-500 focus:outline-none"
+                aria-label={t('languageSelector')}
+              >
+                <option value="en">🇬🇧 EN</option>
+                <option value="es">🇪🇸 ES</option>
+              </select>
+            </div>
+
             <Link
               href="https://github.com/FrancoSanFlo/country-explorer"
               target="_blank"
@@ -73,7 +97,7 @@ export default function TopBar() {
               className="inline-flex items-center px-4 py-2 bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-semibold rounded-lg transition-colors shadow-md hover:shadow-lg"
             >
               <span className="mr-2">☕</span>
-              <span className="hidden lg:inline">Buy me a coffee</span>
+              <span className="hidden lg:inline">{t('buyMeCoffee')}</span>
             </Link>
           </div>
 
@@ -104,7 +128,7 @@ export default function TopBar() {
                   onClick={() => setMobileMenuOpen(false)}
                   className={`flex items-center px-4 py-3 rounded-lg font-medium transition-all duration-200 ${
                     isActive(link.href)
-                      ? "bg-gradient-to-r from-indigo-600 to-purple-600 text-white"
+                      ? "bg-gradient-to-r from-amber-600 to-orange-600 text-white"
                       : "text-gray-700 hover:bg-gray-100"
                   }`}
                 >
@@ -116,6 +140,22 @@ export default function TopBar() {
               ))}
               
               <div className="pt-4 border-t border-gray-200 space-y-2">
+                {/* Language Selector Mobile */}
+                <div className="px-4 py-3">
+                  <label className="block text-sm font-semibold text-gray-600 mb-2">{t('languageSelector')}</label>
+                  <select
+                    value={locale}
+                    onChange={(e) => {
+                      changeLanguage(e.target.value);
+                      setMobileMenuOpen(false);
+                    }}
+                    className="w-full px-3 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg text-gray-700 font-medium transition-colors cursor-pointer border-2 border-transparent focus:border-amber-500 focus:outline-none"
+                  >
+                    <option value="en">🇬🇧 English</option>
+                    <option value="es">🇪🇸 Español</option>
+                  </select>
+                </div>
+
                 <Link
                   href="https://github.com/FrancoSanFlo/country-explorer"
                   target="_blank"
@@ -135,7 +175,7 @@ export default function TopBar() {
                   className="flex items-center px-4 py-3 bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-semibold rounded-lg"
                 >
                   <span className="mr-3">☕</span>
-                  Buy me a coffee
+                  {t('buyMeCoffee')}
                 </Link>
               </div>
             </div>

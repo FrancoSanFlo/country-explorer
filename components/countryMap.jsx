@@ -17,11 +17,11 @@ L.Icon.Default.mergeOptions({
 // Component to handle map view changes
 function ChangeView({ center, zoom }) {
   const map = useMap();
-  
+
   useEffect(() => {
     map.setView(center, zoom);
   }, [center, zoom, map]);
-  
+
   return null;
 }
 
@@ -37,8 +37,9 @@ export default function CountryMap({ countryData }) {
   const position = [countryData.latlng[0], countryData.latlng[1]];
 
   return (
-    <div className="w-full h-96 rounded-lg overflow-hidden shadow-md">
+    <div className="w-full h-96 rounded-lg overflow-hidden shadow-md z-0">
       <MapContainer
+        key={`${position[0]}-${position[1]}`} // Force re-mount when coordinates change to avoid "Map container is already initialized"
         center={position}
         zoom={5}
         style={{ height: "100%", width: "100%" }}
@@ -54,7 +55,9 @@ export default function CountryMap({ countryData }) {
             <div className="text-center">
               <p className="font-semibold">{countryData.name.common}</p>
               {countryData.capital && (
-                <p className="text-sm text-gray-600">Capital: {countryData.capital[0]}</p>
+                <p className="text-sm text-gray-600">
+                  Capital: {countryData.capital[0]}
+                </p>
               )}
             </div>
           </Popup>

@@ -6,13 +6,13 @@ export default function Spinner() {
       {/* Animated Globe */}
       <div className="relative w-24 h-24">
         {/* Outer ring */}
-        <div className="absolute inset-0 rounded-full border-4 border-indigo-200"></div>
+        <div className="absolute inset-0 rounded-full border-4 border-amber-200"></div>
         
         {/* Spinning gradient ring */}
-        <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-indigo-600 border-r-purple-600 animate-spin"></div>
+        <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-amber-600 border-r-orange-600 animate-spin"></div>
         
         {/* Inner pulsing circle */}
-        <div className="absolute inset-3 rounded-full bg-gradient-to-br from-indigo-400 to-purple-600 animate-pulse"></div>
+        <div className="absolute inset-3 rounded-full bg-gradient-to-br from-amber-400 to-orange-600 animate-pulse"></div>
         
         {/* Globe icon */}
         <div className="absolute inset-0 flex items-center justify-center">

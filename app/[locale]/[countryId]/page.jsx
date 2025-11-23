@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
-import { fetchCountryDetails } from "../lib/data";
+import { fetchCountryDetails } from "../../lib/data";
 import CountryInfo from "@/components/countryInfo";
 import CountryMap from "@/components/countryMap";
 import Link from "next/link";
+import { getTranslations } from 'next-intl/server';
 
 // Force dynamic rendering for this page
 export const dynamic = 'force-dynamic';
@@ -10,15 +11,17 @@ export const revalidate = 3600; // Revalidate every hour
 
 // Generate metadata for SEO
 export async function generateMetadata({ params }) {
-  // Decode and capitalize the country name for API search
-  const countryName = decodeURIComponent(params.countryId);
-  const capitalizedName = countryName.charAt(0).toUpperCase() + countryName.slice(1).toLowerCase();
+  const { locale, countryId } = await params;
+  const t = await getTranslations({ locale, namespace: 'countryDetails' });
   
-  const countryData = await fetchCountryDetails(capitalizedName);
+  // Decode the country name for API search
+  const countryName = decodeURIComponent(countryId);
+  
+  const countryData = await fetchCountryDetails(countryName);
   
   if (!countryData || countryData.length === 0) {
     return {
-      title: "Country Not Found",
+      title: t('notAvailable'),
     };
   }
 
@@ -26,7 +29,7 @@ export async function generateMetadata({ params }) {
   
   return {
     title: `${country.name.common} - Country Explorer`,
-    description: `Explore ${country.name.common}: Learn about its capital ${country.capital?.[0] || "N/A"}, population of ${country.population?.toLocaleString() || "N/A"}, official languages, currencies, and more.`,
+    description: `${country.name.common}: ${t('capital')} ${country.capital?.[0] || t('notAvailable')}, ${t('population')} ${country.population?.toLocaleString() || t('notAvailable')}`,
     keywords: [
       country.name.common,
       country.capital?.[0],
@@ -38,7 +41,7 @@ export async function generateMetadata({ params }) {
     ],
     openGraph: {
       title: `${country.name.common} - Country Explorer`,
-      description: `Discover ${country.name.common} with detailed information, interactive maps, and comprehensive data.`,
+      description: `${country.name.common} - ${t('countryInformation')}`,
       images: [
         {
           url: country.flags.png,
@@ -52,11 +55,13 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function CountryDetails({ params }) {
-  // Decode and capitalize the country name for API search
-  const countryName = decodeURIComponent(params.countryId);
-  const capitalizedName = countryName.charAt(0).toUpperCase() + countryName.slice(1).toLowerCase();
+  const { locale, countryId } = await params;
+  const t = await getTranslations({ locale, namespace: 'countryDetails' });
   
-  const countryData = await fetchCountryDetails(capitalizedName);
+  // Decode the country name for API search
+  const countryName = decodeURIComponent(countryId);
+  
+  const countryData = await fetchCountryDetails(countryName);
 
   if (!countryData || countryData.length === 0) {
     notFound();
@@ -70,13 +75,13 @@ export default async function CountryDetails({ params }) {
         {/* Back Button */}
         <div className="mb-8">
           <Link
-            href="/countries"
+            href={`/${locale}/countries`}
             className="inline-flex items-center text-indigo-600 hover:text-indigo-700 font-semibold transition-colors"
           >
             <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
-            Back to All Countries
+            {t('backToCountries')}
           </Link>
         </div>
 
@@ -98,9 +103,9 @@ export default async function CountryDetails({ params }) {
               <svg className="w-6 h-6 mr-2 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              Country Information
+              {t('countryInformation')}
             </h2>
-            <CountryInfo countryData={countryData} />
+            <CountryInfo countryData={countryData} locale={locale} />
           </div>
 
           {/* Map */}
@@ -109,7 +114,7 @@ export default async function CountryDetails({ params }) {
               <svg className="w-6 h-6 mr-2 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
               </svg>
-              Location Map
+              {t('locationMap')}
             </h2>
             <CountryMap countryData={country} />
           </div>
@@ -120,16 +125,16 @@ export default async function CountryDetails({ params }) {
           {/* Continent */}
           <div className="card p-6 text-center">
             <div className="text-3xl mb-2">🌍</div>
-            <h3 className="text-sm font-semibold text-gray-600 mb-1">Continent</h3>
+            <h3 className="text-sm font-semibold text-gray-600 mb-1">{t('continentLabel')}</h3>
             <p className="text-lg font-bold text-gray-900">
-              {country.continents?.[0] || "N/A"}
+              {country.continents?.[0] || t('notAvailable')}
             </p>
           </div>
 
           {/* Region */}
           <div className="card p-6 text-center">
             <div className="text-3xl mb-2">📍</div>
-            <h3 className="text-sm font-semibold text-gray-600 mb-1">Region</h3>
+            <h3 className="text-sm font-semibold text-gray-600 mb-1">{t('regionLabel')}</h3>
             <p className="text-lg font-bold text-gray-900">{country.region}</p>
             {country.subregion && (
               <p className="text-sm text-gray-500 mt-1">{country.subregion}</p>
@@ -139,9 +144,9 @@ export default async function CountryDetails({ params }) {
           {/* Timezone */}
           <div className="card p-6 text-center">
             <div className="text-3xl mb-2">🕐</div>
-            <h3 className="text-sm font-semibold text-gray-600 mb-1">Timezone</h3>
+            <h3 className="text-sm font-semibold text-gray-600 mb-1">{t('timezoneLabel')}</h3>
             <p className="text-lg font-bold text-gray-900">
-              {country.timezones?.[0] || "N/A"}
+              {country.timezones?.[0] || t('notAvailable')}
             </p>
           </div>
         </div>
@@ -153,7 +158,7 @@ export default async function CountryDetails({ params }) {
               <svg className="w-6 h-6 mr-2 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
               </svg>
-              Neighboring Countries
+              {t('neighboringCountries')}
             </h2>
             <div className="flex flex-wrap gap-3">
               {country.borders.map((border) => (
@@ -170,21 +175,22 @@ export default async function CountryDetails({ params }) {
 
         {/* Action Buttons */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center mt-12">
-          <Link href="/countries" className="btn-primary">
+          <Link href={`/${locale}/countries`} className="btn-primary">
             <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
-            Explore More Countries
+            {t('exploreMore')}
           </Link>
           
-          <Link href="/" className="btn-secondary">
+          <Link href={`/${locale}`} className="btn-secondary">
             <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
             </svg>
-            Back to Home
+            {t('backToHome')}
           </Link>
         </div>
       </div>
     </div>
   );
 }
+

@@ -1,6 +1,9 @@
 "use client";
 
-export default function Pagination({ currentPage, allCountries, setCurrentPage, perPage = 20 }) {
+import { useTranslations } from 'next-intl';
+
+export default function Pagination({ currentPage, allCountries, setCurrentPage, perPage = 20, locale }) {
+  const t = useTranslations('pagination');
   const totalPages = Math.ceil(allCountries.length / perPage);
   const hasNextPage = currentPage < totalPages;
   const hasPrevPage = currentPage > 1;
@@ -67,8 +70,7 @@ export default function Pagination({ currentPage, allCountries, setCurrentPage, 
       {/* Page info */}
       <div className="text-center">
         <p className="text-gray-600">
-          Page <span className="font-bold text-indigo-600">{currentPage}</span> of{" "}
-          <span className="font-bold text-indigo-600">{totalPages}</span>
+          {t('page', { current: currentPage, total: totalPages })}
         </p>
       </div>
 
@@ -80,10 +82,10 @@ export default function Pagination({ currentPage, allCountries, setCurrentPage, 
           disabled={!hasPrevPage}
           className={`p-3 rounded-lg font-medium transition-all duration-200 ${
             hasPrevPage
-              ? "bg-white text-indigo-600 border-2 border-indigo-600 hover:bg-indigo-50 shadow-md hover:shadow-lg"
+              ? "bg-white text-amber-600 border-2 border-amber-600 hover:bg-amber-50 shadow-md hover:shadow-lg"
               : "bg-gray-100 text-gray-400 cursor-not-allowed border-2 border-gray-200"
           }`}
-          aria-label="Previous page"
+          aria-label={t('previous')}
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -103,10 +105,10 @@ export default function Pagination({ currentPage, allCountries, setCurrentPage, 
                 onClick={() => handlePageClick(pageNum)}
                 className={`min-w-[44px] px-4 py-2 rounded-lg font-medium transition-all duration-200 ${
                   currentPage === pageNum
-                    ? "bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-lg scale-110"
-                    : "bg-white text-gray-700 border-2 border-gray-200 hover:border-indigo-300 hover:bg-indigo-50 shadow-sm hover:shadow-md"
+                    ? "bg-gradient-to-r from-amber-600 to-orange-600 text-white shadow-lg scale-110"
+                    : "bg-white text-gray-700 border-2 border-gray-200 hover:border-amber-300 hover:bg-amber-50 shadow-sm hover:shadow-md"
                 }`}
-                aria-label={`Go to page ${pageNum}`}
+                aria-label={t('goToPage', { page: pageNum })}
                 aria-current={currentPage === pageNum ? "page" : undefined}
               >
                 {pageNum}
@@ -121,10 +123,10 @@ export default function Pagination({ currentPage, allCountries, setCurrentPage, 
           disabled={!hasNextPage}
           className={`p-3 rounded-lg font-medium transition-all duration-200 ${
             hasNextPage
-              ? "bg-white text-indigo-600 border-2 border-indigo-600 hover:bg-indigo-50 shadow-md hover:shadow-lg"
+              ? "bg-white text-amber-600 border-2 border-amber-600 hover:bg-amber-50 shadow-md hover:shadow-lg"
               : "bg-gray-100 text-gray-400 cursor-not-allowed border-2 border-gray-200"
           }`}
-          aria-label="Next page"
+          aria-label={t('next')}
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />

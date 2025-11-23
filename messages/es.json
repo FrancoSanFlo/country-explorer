@@ -1,0 +1,142 @@
+{
+  "metadata": {
+    "title": "Country Explorer - Descubre el Mundo",
+    "description": "Explora información detallada sobre todos los países del mundo. Descubre banderas, poblaciones, monedas, idiomas y mapas interactivos. Tu compañero definitivo de geografía.",
+    "keywords": "países, geografía, mundo, banderas, mapas, población, monedas, idiomas, viajes, educación",
+    "allCountriesTitle": "Todos los Países - Country Explorer",
+    "allCountriesDescription": "Navega por nuestra lista completa de países. Filtra por región, busca por nombre y descubre el mundo.",
+    "countryNotFound": "País No Encontrado"
+  },
+  "topbar": {
+    "home": "Inicio",
+    "countries": "Países",
+    "buyMeCoffee": "Invítame un café",
+    "languageSelector": "Idioma"
+  },
+  "home": {
+    "hero": {
+      "title": "Descubre el Mundo",
+      "subtitle": "Explora más de {count} países con información detallada, mapas interactivos y datos completos sobre nuestro hermoso planeta.",
+      "countries": "Más de 250 países",
+      "population": "7.9 mil millones",
+      "populationLabel": "Población",
+      "unMembers": "195",
+      "unMembersLabel": "Miembros ONU",
+      "continents": "6",
+      "continentsLabel": "Continentes",
+      "startExploring": "🔍 Comienza a Explorar",
+      "loadingCountries": "Cargando países...",
+      "browseAll": "Explorar Todos los Países",
+      "learnMore": "Saber Más"
+    },
+    "features": {
+      "title": "Características Poderosas",
+      "interactiveMaps": {
+        "title": "Mapas Interactivos",
+        "description": "Explora países con hermosos mapas interactivos potenciados por Leaflet."
+      },
+      "detailedStats": {
+        "title": "Estadísticas Detalladas",
+        "description": "Accede a datos completos incluyendo población, área, monedas y más."
+      },
+      "globalCoverage": {
+        "title": "Cobertura Global",
+        "description": "Información sobre cada país, territorio y región alrededor del mundo."
+      },
+      "currencyInfo": {
+        "title": "Info de Monedas",
+        "description": "Aprende sobre diferentes monedas, sus símbolos y códigos de cambio."
+      },
+      "languages": {
+        "title": "Idiomas",
+        "description": "Descubre los idiomas oficiales y hablados de cada país."
+      },
+      "fastModern": {
+        "title": "Rápido y Moderno",
+        "description": "Construido con Next.js 15 y React 19 para un rendimiento ultrarrápido."
+      }
+    },
+    "cta": {
+      "title": "¿Listo para Explorar?",
+      "subtitle": "Comienza tu viaje alrededor del mundo hoy. Descubre datos fascinantes sobre cada país.",
+      "button": "Explorar Todos los Países"
+    }
+  },
+  "countries": {
+    "title": "Explorar Todos los Países",
+    "subtitle": "Descubre {count} países alrededor del mundo",
+    "searchLabel": "🔍 Buscar Países",
+    "searchPlaceholder": "Buscar por nombre o capital...",
+    "filterLabel": "🌍 Filtrar por Región",
+    "all": "Todos",
+    "africa": "África",
+    "americas": "Américas",
+    "asia": "Asia",
+    "europe": "Europa",
+    "oceania": "Oceanía",
+    "activeFilters": "Filtros activos:",
+    "showing": "Mostrando {current} de {total} países",
+    "noCountriesFound": "No se encontraron países",
+    "tryAdjusting": "Intenta ajustar tu búsqueda o filtros",
+    "clearFilters": "Limpiar Todos los Filtros",
+    "backToHome": "Volver al Inicio",
+    "selectCountry": "🌍 Selecciona un país para explorar...",
+    "countriesWorldwide": "Elige entre {count} países de todo el mundo"
+  },
+  "countryCard": {
+    "capital": "Capital",
+    "population": "Población",
+    "viewDetails": "Ver Detalles"
+  },
+  "countryDetails": {
+    "backToCountries": "Volver a Todos los Países",
+    "countryInformation": "Información del País",
+    "locationMap": "Mapa de Ubicación",
+    "capital": "Capital",
+    "population": "Población",
+    "area": "Área",
+    "region": "Región",
+    "currencies": "Monedas",
+    "currencyCode": "Código",
+    "languages": "Idiomas",
+    "continent": "Continente",
+    "continentLabel": "Continente",
+    "regionLabel": "Región",
+    "timezone": "Zona Horaria",
+    "timezoneLabel": "Zona Horaria",
+    "neighboringCountries": "Países Vecinos",
+    "exploreMore": "Explorar Más Países",
+    "backToHome": "Volver al Inicio",
+    "notAvailable": "N/D"
+  },
+  "footer": {
+    "brand": "Country Explorer",
+    "description": "Descubre el mundo con información detallada sobre cada país, mapas interactivos y datos completos.",
+    "explore": "Explorar",
+    "allCountries": "Todos los Países",
+    "home": "Inicio",
+    "resources": "Recursos",
+    "restCountriesApi": "API REST Countries",
+    "openStreetMap": "OpenStreetMap",
+    "connect": "Conectar",
+    "github": "GitHub",
+    "buyMeCoffee": "Invítame un café",
+    "copyright": "© {year} Country Explorer. Todos los derechos reservados.",
+    "madeWith": "Hecho con ❤️ por",
+    "builtWith": "Construido con Next.js 15 & React 19",
+    "poweredBy": "Potenciado por REST Countries API"
+  },
+  "pagination": {
+    "page": "Página {current} de {total}",
+    "previous": "Página anterior",
+    "next": "Página siguiente",
+    "goToPage": "Ir a la página {page}"
+  },
+  "common": {
+    "loading": "Cargando...",
+    "error": "Error",
+    "notFound": "No Encontrado",
+    "tryAgain": "Intentar de Nuevo"
+  }
+}
+

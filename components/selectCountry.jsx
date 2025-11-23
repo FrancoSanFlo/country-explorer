@@ -2,16 +2,18 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useTranslations } from 'next-intl';
 
-export default function SelectCountry({ countries = [] }) {
+export default function SelectCountry({ countries = [], locale }) {
   const router = useRouter();
+  const t = useTranslations('countries');
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
 
   const handleChange = (event) => {
     const selectedCountry = event.target.value;
     if (selectedCountry && selectedCountry !== "0") {
-      router.push(`/${encodeURIComponent(selectedCountry.toLowerCase())}`);
+      router.push(`/${locale}/${encodeURIComponent(selectedCountry.toLowerCase())}`);
     }
   };
 
@@ -24,7 +26,7 @@ export default function SelectCountry({ countries = [] }) {
       {countries.length === 0 ? (
         <div className="text-center p-8 card">
           <div className="text-4xl mb-3">🌍</div>
-          <p className="text-gray-600">Loading countries...</p>
+          <p className="text-gray-600">{t('selectCountry')}</p>
         </div>
       ) : (
         <div className="relative">
@@ -38,11 +40,11 @@ export default function SelectCountry({ countries = [] }) {
               name="select"
               defaultValue="0"
               onChange={handleChange}
-              className="w-full pl-12 pr-10 py-4 bg-white text-gray-900 border-2 border-indigo-300 rounded-xl shadow-lg focus:outline-none focus:ring-4 focus:ring-indigo-200 focus:border-indigo-500 transition-all duration-200 cursor-pointer hover:border-indigo-400 text-lg font-medium appearance-none"
-              aria-label="Select a country"
+              className="w-full pl-12 pr-10 py-4 bg-white text-gray-900 border-2 border-amber-300 rounded-xl shadow-lg focus:outline-none focus:ring-4 focus:ring-amber-200 focus:border-amber-500 transition-all duration-200 cursor-pointer hover:border-amber-400 text-lg font-medium appearance-none"
+              aria-label={t('selectCountry')}
             >
               <option value="0" className="text-gray-500">
-                🌍 Select a country to explore...
+                {t('selectCountry')}
               </option>
               {countries.map((country, index) => (
                 <option key={index} value={country} className="py-2">
@@ -51,7 +53,7 @@ export default function SelectCountry({ countries = [] }) {
               ))}
             </select>
             <div className="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none">
-              <svg className="h-5 w-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="h-5 w-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
               </svg>
             </div>
@@ -59,7 +61,7 @@ export default function SelectCountry({ countries = [] }) {
           
           {/* Helper text */}
           <p className="mt-3 text-sm text-gray-500 text-center">
-            Choose from {countries.length} countries worldwide
+            {t('countriesWorldwide', { count: countries.length })}
           </p>
         </div>
       )}
