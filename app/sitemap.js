@@ -1,7 +1,7 @@
 import { fetchAllCountriesName } from "./lib/data";
 
 export default async function sitemap() {
-  const baseUrl = "https://country-explorer.vercel.app";
+  const baseUrl = "https://countryexplorer.online";
   const locales = ["en", "es"];
 
   // Get all countries

@@ -159,7 +159,7 @@ This project is open source and available under the MIT License.
 
 ## 🔗 Links
 
-- [Live Demo](https://country-explorer.vercel.app)
+- [Live Demo](https://countryexplorer.online)
 - [REST Countries API Documentation](https://restcountries.com/)
 - [Next.js Documentation](https://nextjs.org/docs)
 
