@@ -1,8 +1,54 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 🌍 Country Explorer
 
-## Getting Started
+A modern, interactive web application built with Next.js 15 that allows users to explore countries around the world with detailed information, flags, and interactive maps.
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js-15.1.3-black)
+![React](https://img.shields.io/badge/React-19.0.0-blue)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4.17-38bdf8)
+![License](https://img.shields.io/badge/license-MIT-green)
+
+## ✨ Features
+
+- 🔍 **Search Countries**: Select any country from a dropdown menu
+- 🗺️ **Interactive Maps**: View country locations with Leaflet maps
+- 📊 **Detailed Information**: See comprehensive data including:
+  - Official and common names
+  - Capital city
+  - Population and area
+  - Currencies and languages
+  - Region and subregion
+  - Country flags
+- 📱 **Responsive Design**: Beautiful UI that works on all devices
+- ⚡ **Fast Performance**: Built with Next.js 15 and Turbopack
+- 🎨 **Modern UI**: Gradient backgrounds, smooth animations, and premium design
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 18.17 or later
+- npm, yarn, pnpm, or bun
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/FrancoSanFlo/country-explorer.git
+cd country-explorer
+```
+
+2. Install dependencies:
+
+```bash
+npm install
+# or
+yarn install
+# or
+pnpm install
+```
+
+3. Run the development server:
 
 ```bash
 npm run dev
@@ -10,27 +56,101 @@ npm run dev
 yarn dev
 # or
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## 🛠️ Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+- **Framework**: [Next.js 15](https://nextjs.org/) with App Router
+- **UI Library**: [React 19](https://react.dev/)
+- **Styling**: [Tailwind CSS 3](https://tailwindcss.com/)
+- **Maps**: [Leaflet](https://leafletjs.com/) & [React Leaflet](https://react-leaflet.js.org/)
+- **API**: [REST Countries API](https://restcountries.com/)
+- **Font**: [Poppins](https://fonts.google.com/specimen/Poppins) from Google Fonts
 
-## Learn More
+## 📁 Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+country-explorer/
+├── app/
+│   ├── [countryId]/       # Dynamic route for country details
+│   ├── countries/         # All countries page
+│   ├── lib/              # Data fetching utilities
+│   ├── layout.jsx        # Root layout
+│   ├── page.jsx          # Home page
+│   └── globals.css       # Global styles
+├── components/
+│   ├── countryCard.jsx   # Country card component
+│   ├── countryInfo.jsx   # Country information display
+│   ├── countryMap.jsx    # Interactive map component
+│   ├── footer.jsx        # Footer component
+│   ├── pagination.jsx    # Pagination controls
+│   ├── selectCountry.jsx # Country selector dropdown
+│   ├── spinner.jsx       # Loading spinner
+│   └── topBar.jsx        # Navigation header
+└── public/               # Static assets
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🌟 Key Features Explained
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+### Server Components
 
-## Deploy on Vercel
+The app uses Next.js 15 Server Components for optimal performance, fetching data on the server and caching it for 1 hour.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Client Components
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Interactive components like maps and pagination use client-side rendering for dynamic functionality.
+
+### Image Optimization
+
+Next.js Image component is used throughout for automatic image optimization and lazy loading.
+
+### Caching Strategy
+
+API responses are cached with a revalidation period of 3600 seconds (1 hour) to reduce API calls and improve performance.
+
+## 🎨 Design Philosophy
+
+- **Modern Aesthetics**: Gradient backgrounds, smooth transitions, and premium feel
+- **User Experience**: Intuitive navigation with clear visual feedback
+- **Accessibility**: Semantic HTML, ARIA labels, and keyboard navigation support
+- **Performance**: Optimized images, code splitting, and efficient caching
+
+## 📝 Scripts
+
+- `npm run dev` - Start development server with Turbopack
+- `npm run build` - Build for production
+- `npm start` - Start production server
+- `npm run lint` - Run ESLint
+
+## 🤝 Contributing
+
+Contributions are welcome! Feel free to open issues or submit pull requests.
+
+## 📄 License
+
+This project is open source and available under the MIT License.
+
+## 👨‍💻 Author
+
+**Franco Sánchez**
+
+- GitHub: [@FrancoSanFlo](https://github.com/FrancoSanFlo)
+- Buy me a coffee: [buymeacoffee.com/francosanchez](https://buymeacoffee.com/francosanchez)
+
+## 🙏 Acknowledgments
+
+- [REST Countries API](https://restcountries.com/) for providing the country data
+- [OpenStreetMap](https://www.openstreetmap.org/) for map tiles
+- [Vercel](https://vercel.com) for hosting
+
+## 🔗 Links
+
+- [Live Demo](https://country-explorer.vercel.app)
+- [REST Countries API Documentation](https://restcountries.com/)
+- [Next.js Documentation](https://nextjs.org/docs)
+
+---
+
+Made with ❤️ by Franco Sánchez

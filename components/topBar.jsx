@@ -1,33 +1,59 @@
 import Link from "next/link";
 
-const TopBar = () => {
+export default function TopBar() {
   return (
-    <header className="flex flex-col gap-y-3 p-3 bg-indigo-800 text-[#FEFAF6] w-full md:flex-row md:gap-x-9 md:h-12 md:w-full">
-      <Link href="/" className="text-md font-semibold">
-        Country Explorer
-      </Link>
-      <nav className="flex flex-col gap-y-1 md:flex-row md:gap-x-6">
-        <div className="h-full w-px bg-[#EADBC8]"></div>
-        <Link
-          href="https://github.com/FrancoSanFlo/country-explorer"
-          target="_blank"
-          className="text-sm font-light hover:underline"
-        >
-          View on GitHub
-        </Link>
-        <div className="h-full w-px bg-[#EADBC8]"></div>
-        <div>
-          <Link
-            href="https://buymeacoffee.com/francosanchez"
-            className="text-sm font-light hover:underline mr-2"
+    <header className="sticky top-0 z-50 bg-gradient-to-r from-indigo-800 via-indigo-700 to-purple-800 text-white shadow-lg">
+      <div className="container mx-auto px-4 py-3">
+        <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
+          <Link 
+            href="/" 
+            className="text-xl font-bold hover:text-indigo-200 transition-colors duration-200"
           >
-            Buy me a coffee
+            🌍 Country Explorer
           </Link>
-          ☕
+          
+          <nav className="flex flex-col md:flex-row gap-3 md:gap-6 md:ml-auto">
+            <Link
+              href="/"
+              className="text-sm font-light hover:text-indigo-200 hover:underline transition-colors duration-200"
+            >
+              Home
+            </Link>
+            
+            <div className="hidden md:block h-6 w-px bg-indigo-300"></div>
+            
+            <Link
+              href="/countries"
+              className="text-sm font-light hover:text-indigo-200 hover:underline transition-colors duration-200"
+            >
+              All Countries
+            </Link>
+            
+            <div className="hidden md:block h-6 w-px bg-indigo-300"></div>
+            
+            <Link
+              href="https://github.com/FrancoSanFlo/country-explorer"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-light hover:text-indigo-200 hover:underline transition-colors duration-200"
+            >
+              View on GitHub
+            </Link>
+            
+            <div className="hidden md:block h-6 w-px bg-indigo-300"></div>
+            
+            <Link
+              href="https://buymeacoffee.com/francosanchez"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-light hover:text-indigo-200 hover:underline transition-colors duration-200 flex items-center gap-1"
+            >
+              <span>Buy me a coffee</span>
+              <span>☕</span>
+            </Link>
+          </nav>
         </div>
-      </nav>
+      </div>
     </header>
   );
-};
-
-export default TopBar;
+}
