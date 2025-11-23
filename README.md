@@ -10,6 +10,7 @@ A modern, interactive web application built with Next.js 15 that allows users to
 ## ✨ Features
 
 - 🔍 **Search Countries**: Select any country from a dropdown menu
+- 🌐 **Multi-language Support**: Full support for English and Spanish with instant switching
 - 🗺️ **Interactive Maps**: View country locations with Leaflet maps
 - 📊 **Detailed Information**: See comprehensive data including:
   - Official and common names
@@ -65,6 +66,7 @@ pnpm dev
 - **Framework**: [Next.js 15](https://nextjs.org/) with App Router
 - **UI Library**: [React 19](https://react.dev/)
 - **Styling**: [Tailwind CSS 3](https://tailwindcss.com/)
+- **Internationalization**: [next-intl](https://next-intl-docs.vercel.app/)
 - **Maps**: [Leaflet](https://leafletjs.com/) & [React Leaflet](https://react-leaflet.js.org/)
 - **API**: [REST Countries API](https://restcountries.com/)
 - **Font**: [Poppins](https://fonts.google.com/specimen/Poppins) from Google Fonts
@@ -74,22 +76,28 @@ pnpm dev
 ```
 country-explorer/
 ├── app/
-│   ├── [countryId]/       # Dynamic route for country details
-│   ├── countries/         # All countries page
-│   ├── lib/              # Data fetching utilities
-│   ├── layout.jsx        # Root layout
-│   ├── page.jsx          # Home page
-│   └── globals.css       # Global styles
+│   ├── [locale]/          # Internationalized routes
+│   │   ├── [countryId]/   # Dynamic route for country details
+│   │   ├── countries/     # All countries page
+│   │   ├── layout.jsx     # Root layout per locale
+│   │   └── page.jsx       # Home page
+│   ├── lib/               # Data fetching utilities
+│   ├── globals.css        # Global styles
+│   └── sitemap.js         # Dynamic sitemap generation
 ├── components/
-│   ├── countryCard.jsx   # Country card component
-│   ├── countryInfo.jsx   # Country information display
-│   ├── countryMap.jsx    # Interactive map component
-│   ├── footer.jsx        # Footer component
-│   ├── pagination.jsx    # Pagination controls
-│   ├── selectCountry.jsx # Country selector dropdown
-│   ├── spinner.jsx       # Loading spinner
-│   └── topBar.jsx        # Navigation header
-└── public/               # Static assets
+│   ├── countryCard.jsx    # Country card component
+│   ├── countryInfo.jsx    # Country information display
+│   ├── countryMap.jsx     # Interactive map component
+│   ├── footer.jsx         # Footer component
+│   ├── pagination.jsx     # Pagination controls
+│   ├── selectCountry.jsx  # Country selector dropdown
+│   ├── spinner.jsx        # Loading spinner
+│   └── topBar.jsx         # Navigation header
+├── messages/              # Translation files
+│   ├── en.json           # English translations
+│   └── es.json           # Spanish translations
+├── public/               # Static assets
+└── i18n.js              # Internationalization config
 ```
 
 ## 🌟 Key Features Explained
@@ -97,6 +105,10 @@ country-explorer/
 ### Server Components
 
 The app uses Next.js 15 Server Components for optimal performance, fetching data on the server and caching it for 1 hour.
+
+### Internationalization (i18n)
+
+Built with `next-intl` to provide a seamless multi-language experience. Content is rendered on the server for better SEO and performance, supporting English and Spanish out of the box.
 
 ### Client Components
 
