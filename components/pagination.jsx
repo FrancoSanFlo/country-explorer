@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 
-export default function Pagination({ currentPage, allCountries, setCurrentPage, perPage = 20, locale }) {
+export default function Pagination({ currentPage, allCountries, setCurrentPage, perPage = 20 }) {
   const t = useTranslations('pagination');
   const totalPages = Math.ceil(allCountries.length / perPage);
   const hasNextPage = currentPage < totalPages;

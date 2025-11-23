@@ -10,8 +10,11 @@ let leafletInitialized = false;
 if (typeof window !== 'undefined' && !leafletInitialized) {
   delete L.Icon.Default.prototype._getIconUrl;
   L.Icon.Default.mergeOptions({
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     iconRetinaUrl: require("leaflet/dist/images/marker-icon-2x.png"),
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     iconUrl: require("leaflet/dist/images/marker-icon.png"),
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     shadowUrl: require("leaflet/dist/images/marker-shadow.png"),
   });
   leafletInitialized = true;

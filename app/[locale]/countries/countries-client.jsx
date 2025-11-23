@@ -127,7 +127,7 @@ export default function CountriesClient({ initialCountries, locale }) {
                   onClick={() => setSearchQuery("")}
                   className="inline-flex items-center px-3 py-1 bg-primary-100 text-primary-800 rounded-full text-sm font-medium hover:bg-primary-200 transition-colors"
                 >
-                  "{searchQuery}"
+                  &quot;{searchQuery}&quot;
                   <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                   </svg>

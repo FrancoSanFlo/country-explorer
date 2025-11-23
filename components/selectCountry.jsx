@@ -1,14 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
 import { useTranslations } from 'next-intl';
 
 export default function SelectCountry({ countries = [], locale }) {
   const router = useRouter();
   const t = useTranslations('countries');
-  const [isOpen, setIsOpen] = useState(false);
-  const [searchTerm, setSearchTerm] = useState("");
 
   const handleChange = (event) => {
     const selectedCountry = event.target.value;
@@ -16,10 +13,6 @@ export default function SelectCountry({ countries = [], locale }) {
       router.push(`/${locale}/${encodeURIComponent(selectedCountry.toLowerCase())}`);
     }
   };
-
-  const filteredCountries = countries.filter(country =>
-    country.toLowerCase().includes(searchTerm.toLowerCase())
-  );
 
   return (
     <div className="w-full max-w-2xl mx-auto">

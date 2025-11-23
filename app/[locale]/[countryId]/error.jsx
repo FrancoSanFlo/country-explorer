@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 
-export default function Error({ error, reset }) {
+export default function Error({ reset }) {
   const params = useParams();
   const locale = params.locale || 'en';
 

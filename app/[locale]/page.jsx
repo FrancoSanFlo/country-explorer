@@ -2,7 +2,6 @@ import Link from "next/link";
 import { fetchAllCountriesName } from "../lib/data";
 import SelectCountry from "@/components/selectCountry";
 import { Suspense } from "react";
-import { useTranslations } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 
 export async function generateMetadata({ params }) {
@@ -57,11 +56,6 @@ export async function generateMetadata({ params }) {
       },
     },
   };
-}
-
-function CountrySelectorClient() {
-  const t = useTranslations('home.hero');
-  return <p className="mt-3 text-sm text-gray-500 text-center">{t('loadingCountries')}</p>;
 }
 
 async function CountrySelector({ locale }) {
