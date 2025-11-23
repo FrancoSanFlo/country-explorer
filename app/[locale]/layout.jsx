@@ -6,6 +6,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { locales } from '@/i18n';
+import { Analytics } from '@vercel/analytics/react';
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
@@ -114,6 +115,7 @@ export default async function LocaleLayout({ children, params }) {
           <main className="flex-1">{children}</main>
           <Footer />
         </NextIntlClientProvider>
+        <Analytics />
       </body>
     </html>
   );
