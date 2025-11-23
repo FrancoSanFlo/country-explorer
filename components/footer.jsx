@@ -3,63 +3,142 @@ import Link from "next/link";
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
-  return (
-    <footer className="bg-gradient-to-r from-indigo-900 via-indigo-800 to-purple-900 text-white py-8 px-4 sm:px-6 lg:px-8 mt-auto">
-      <div className="container mx-auto">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="text-center md:text-left">
-            <h3 className="text-xl font-bold mb-2">🌍 Country Explorer</h3>
-            <p className="text-sm text-indigo-200">
-              Explore countries around the world
-            </p>
-            <p className="text-xs text-indigo-300 mt-2">
-              Data provided by{" "}
-              <a
-                href="https://restcountries.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-white transition-colors"
-              >
-                REST Countries API
-              </a>
-            </p>
-          </div>
+  const footerLinks = {
+    explore: [
+      { label: "All Countries", href: "/countries" },
+      { label: "Home", href: "/" },
+    ],
+    resources: [
+      { label: "REST Countries API", href: "https://restcountries.com", external: true },
+      { label: "OpenStreetMap", href: "https://www.openstreetmap.org", external: true },
+    ],
+    connect: [
+      { label: "GitHub", href: "https://github.com/FrancoSanFlo/country-explorer", external: true },
+      { label: "Buy me a coffee", href: "https://buymeacoffee.com/francosanchez", external: true },
+    ],
+  };
 
-          <div className="flex flex-col items-center md:items-end gap-2">
-            <p className="text-sm">
-              &copy; {currentYear} Country Explorer
+  return (
+    <footer className="bg-gradient-to-br from-gray-900 via-indigo-900 to-purple-900 text-white mt-auto">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* Main Footer Content */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+          {/* Brand Section */}
+          <div className="lg:col-span-1">
+            <div className="flex items-center space-x-2 mb-4">
+              <div className="w-10 h-10 bg-gradient-to-br from-indigo-400 to-purple-600 rounded-xl flex items-center justify-center">
+                <span className="text-2xl">🌍</span>
+              </div>
+              <span className="text-xl font-bold">Country Explorer</span>
+            </div>
+            <p className="text-gray-300 text-sm leading-relaxed">
+              Discover the world with detailed information about every country, 
+              interactive maps, and comprehensive data.
             </p>
-            <p className="text-sm">
-              Made with ❤️ by{" "}
-              <Link
-                href="https://github.com/FrancoSanFlo"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-bold hover:text-indigo-200 underline transition-colors"
-              >
-                Franco Sánchez
-              </Link>
-            </p>
-            <div className="flex gap-4 mt-2">
+            <div className="mt-4 flex space-x-3">
               <Link
                 href="https://github.com/FrancoSanFlo/country-explorer"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm hover:text-indigo-200 transition-colors"
-                aria-label="GitHub Repository"
+                className="w-10 h-10 bg-white bg-opacity-10 hover:bg-opacity-20 rounded-lg flex items-center justify-center transition-all duration-200 hover:scale-110"
+                aria-label="GitHub"
               >
-                GitHub
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clipRule="evenodd" />
+                </svg>
               </Link>
-              <span className="text-indigo-400">•</span>
-              <Link
-                href="https://buymeacoffee.com/francosanchez"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm hover:text-indigo-200 transition-colors"
-                aria-label="Buy me a coffee"
-              >
-                Support ☕
-              </Link>
+            </div>
+          </div>
+
+          {/* Explore Links */}
+          <div>
+            <h3 className="text-lg font-bold mb-4">Explore</h3>
+            <ul className="space-y-2">
+              {footerLinks.explore.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-gray-300 hover:text-white transition-colors text-sm flex items-center group"
+                  >
+                    <svg className="w-4 h-4 mr-2 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Resources Links */}
+          <div>
+            <h3 className="text-lg font-bold mb-4">Resources</h3>
+            <ul className="space-y-2">
+              {footerLinks.resources.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    target={link.external ? "_blank" : undefined}
+                    rel={link.external ? "noopener noreferrer" : undefined}
+                    className="text-gray-300 hover:text-white transition-colors text-sm flex items-center group"
+                  >
+                    <svg className="w-4 h-4 mr-2 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Connect Links */}
+          <div>
+            <h3 className="text-lg font-bold mb-4">Connect</h3>
+            <ul className="space-y-2">
+              {footerLinks.connect.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    target={link.external ? "_blank" : undefined}
+                    rel={link.external ? "noopener noreferrer" : undefined}
+                    className="text-gray-300 hover:text-white transition-colors text-sm flex items-center group"
+                  >
+                    <svg className="w-4 h-4 mr-2 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom Bar */}
+        <div className="pt-8 border-t border-white border-opacity-10">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+            <div className="text-sm text-gray-300 text-center md:text-left">
+              <p>
+                &copy; {currentYear} Country Explorer. All rights reserved.
+              </p>
+              <p className="mt-1">
+                Made with ❤️ by{" "}
+                <Link
+                  href="https://github.com/FrancoSanFlo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-indigo-400 hover:text-indigo-300 font-semibold transition-colors"
+                >
+                  Franco Sánchez
+                </Link>
+              </p>
+            </div>
+
+            <div className="flex items-center gap-4 text-sm text-gray-300">
+              <span>Built with Next.js 15 & React 19</span>
+              <span className="hidden md:inline">•</span>
+              <span>Powered by REST Countries API</span>
             </div>
           </div>
         </div>

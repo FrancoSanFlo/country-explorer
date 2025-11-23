@@ -1,90 +1,188 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { notFound } from "next/navigation";
 import { fetchCountryDetails } from "../lib/data";
-import Spinner from "@/components/spinner";
 import CountryInfo from "@/components/countryInfo";
-import dynamic from "next/dynamic";
+import CountryMap from "@/components/countryMap";
+import Link from "next/link";
 
-// Import CountryMap with SSR disabled for Leaflet compatibility
-const CountryMap = dynamic(() => import("@/components/countryMap"), {
-  ssr: false,
-  loading: () => <Spinner />,
-});
+// Force dynamic rendering for this page
+export const dynamic = 'force-dynamic';
+export const revalidate = 3600; // Revalidate every hour
 
-export default function CountryDetails({ params }) {
-  const [countryData, setCountryData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const router = useRouter();
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        setLoading(true);
-        const data = await fetchCountryDetails(params.countryId);
-        setCountryData(data);
-      } catch (error) {
-        console.error("Error loading country details:", error);
-      } finally {
-        setLoading(false);
-      }
+// Generate metadata for SEO
+export async function generateMetadata({ params }) {
+  // Decode and capitalize the country name for API search
+  const countryName = decodeURIComponent(params.countryId);
+  const capitalizedName = countryName.charAt(0).toUpperCase() + countryName.slice(1).toLowerCase();
+  
+  const countryData = await fetchCountryDetails(capitalizedName);
+  
+  if (!countryData || countryData.length === 0) {
+    return {
+      title: "Country Not Found",
     };
-
-    fetchData();
-  }, [params.countryId]);
-
-  const goBack = () => {
-    router.back();
-  };
-
-  if (loading) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 py-12 px-4 sm:px-6 lg:px-8">
-        <Spinner />
-      </div>
-    );
   }
+
+  const country = countryData[0];
+  
+  return {
+    title: `${country.name.common} - Country Explorer`,
+    description: `Explore ${country.name.common}: Learn about its capital ${country.capital?.[0] || "N/A"}, population of ${country.population?.toLocaleString() || "N/A"}, official languages, currencies, and more.`,
+    keywords: [
+      country.name.common,
+      country.capital?.[0],
+      country.region,
+      country.subregion,
+      "country information",
+      "geography",
+      "world countries",
+    ],
+    openGraph: {
+      title: `${country.name.common} - Country Explorer`,
+      description: `Discover ${country.name.common} with detailed information, interactive maps, and comprehensive data.`,
+      images: [
+        {
+          url: country.flags.png,
+          width: 800,
+          height: 600,
+          alt: `Flag of ${country.name.common}`,
+        },
+      ],
+    },
+  };
+}
+
+export default async function CountryDetails({ params }) {
+  // Decode and capitalize the country name for API search
+  const countryName = decodeURIComponent(params.countryId);
+  const capitalizedName = countryName.charAt(0).toUpperCase() + countryName.slice(1).toLowerCase();
+  
+  const countryData = await fetchCountryDetails(capitalizedName);
 
   if (!countryData || countryData.length === 0) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 py-12 px-4 sm:px-6 lg:px-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4">Country not found</h2>
-        <button
-          onClick={goBack}
-          className="px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold rounded-lg shadow-lg transition-all duration-200"
-        >
-          Go Back
-        </button>
-      </div>
-    );
+    notFound();
   }
 
-  return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 py-6 px-4 sm:px-6 lg:px-8">
-      <button
-        onClick={goBack}
-        className="mb-6 px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold rounded-lg shadow-lg hover:shadow-xl transition-all duration-200 transform hover:-translate-y-0.5"
-      >
-        ← Go Back
-      </button>
+  const country = countryData[0];
 
-      <h2 className="text-4xl tracking-tight font-extrabold text-gray-900 sm:text-5xl md:text-4xl mb-8">
-        <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600">
-          Country Details
-        </span>
-      </h2>
-      
-      <div className="flex flex-wrap md:w-[80%] sm:w-[90%] w-full md:justify-between sm:justify-center gap-6">
-        <div className="flex-1 min-w-[300px] p-6 bg-white rounded-xl shadow-lg">
-          <CountryInfo countryData={countryData} />
+  return (
+    <div className="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto">
+        {/* Back Button */}
+        <div className="mb-8">
+          <Link
+            href="/countries"
+            className="inline-flex items-center text-indigo-600 hover:text-indigo-700 font-semibold transition-colors"
+          >
+            <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            Back to All Countries
+          </Link>
         </div>
-        
-        <div className="flex-1 min-w-[300px] p-6 bg-white rounded-xl shadow-lg">
-          <h3 className="text-xl font-bold text-gray-900 mb-4">
-            Map of {countryData[0].name.common}
-          </h3>
-          <CountryMap countryData={countryData[0]} />
+
+        {/* Header */}
+        <div className="text-center mb-12">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold gradient-text mb-4">
+            {country.name.common}
+          </h1>
+          <p className="text-xl text-gray-600">
+            {country.name.official}
+          </p>
+        </div>
+
+        {/* Content Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {/* Country Information */}
+          <div className="card p-8">
+            <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+              <svg className="w-6 h-6 mr-2 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Country Information
+            </h2>
+            <CountryInfo countryData={countryData} />
+          </div>
+
+          {/* Map */}
+          <div className="card p-8">
+            <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+              <svg className="w-6 h-6 mr-2 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+              </svg>
+              Location Map
+            </h2>
+            <CountryMap countryData={country} />
+          </div>
+        </div>
+
+        {/* Additional Info Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+          {/* Continent */}
+          <div className="card p-6 text-center">
+            <div className="text-3xl mb-2">🌍</div>
+            <h3 className="text-sm font-semibold text-gray-600 mb-1">Continent</h3>
+            <p className="text-lg font-bold text-gray-900">
+              {country.continents?.[0] || "N/A"}
+            </p>
+          </div>
+
+          {/* Region */}
+          <div className="card p-6 text-center">
+            <div className="text-3xl mb-2">📍</div>
+            <h3 className="text-sm font-semibold text-gray-600 mb-1">Region</h3>
+            <p className="text-lg font-bold text-gray-900">{country.region}</p>
+            {country.subregion && (
+              <p className="text-sm text-gray-500 mt-1">{country.subregion}</p>
+            )}
+          </div>
+
+          {/* Timezone */}
+          <div className="card p-6 text-center">
+            <div className="text-3xl mb-2">🕐</div>
+            <h3 className="text-sm font-semibold text-gray-600 mb-1">Timezone</h3>
+            <p className="text-lg font-bold text-gray-900">
+              {country.timezones?.[0] || "N/A"}
+            </p>
+          </div>
+        </div>
+
+        {/* Neighboring Countries */}
+        {country.borders && country.borders.length > 0 && (
+          <div className="card p-8 mt-8">
+            <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+              <svg className="w-6 h-6 mr-2 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+              Neighboring Countries
+            </h2>
+            <div className="flex flex-wrap gap-3">
+              {country.borders.map((border) => (
+                <span
+                  key={border}
+                  className="px-4 py-2 bg-gradient-to-r from-indigo-50 to-purple-50 text-indigo-700 rounded-lg font-medium border border-indigo-200"
+                >
+                  {border}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Action Buttons */}
+        <div className="flex flex-col sm:flex-row gap-4 justify-center mt-12">
+          <Link href="/countries" className="btn-primary">
+            <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Explore More Countries
+          </Link>
+          
+          <Link href="/" className="btn-secondary">
+            <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            Back to Home
+          </Link>
         </div>
       </div>
     </div>

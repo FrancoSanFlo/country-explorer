@@ -6,9 +6,12 @@ const API_BASE_URL = "https://restcountries.com/v3.1";
  */
 export const fetchAllCountriesName = async () => {
   try {
-    const response = await fetch(`${API_BASE_URL}/all`, {
-      next: { revalidate: 3600 }, // Revalidate every hour
-    });
+    const response = await fetch(
+      `${API_BASE_URL}/all?fields=name`,
+      {
+        next: { revalidate: 3600 }, // Revalidate every hour
+      }
+    );
     
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
@@ -30,7 +33,7 @@ export const fetchAllCountriesName = async () => {
 export const fetchCountryDetails = async (countryId) => {
   try {
     const response = await fetch(
-      `${API_BASE_URL}/name/${encodeURIComponent(countryId)}?fullText=true`,
+      `${API_BASE_URL}/name/${encodeURIComponent(countryId)}?fullText=true&fields=name,capital,region,subregion,population,area,flags,latlng,currencies,languages,borders,timezones,continents`,
       {
         next: { revalidate: 3600 }, // Revalidate every hour
       }
@@ -50,13 +53,16 @@ export const fetchCountryDetails = async (countryId) => {
 
 /**
  * Fetches all countries with their flags
- * @returns {Promise<Array<{name: string, flag: string}>>} Array of countries with flags
+ * @returns {Promise<Array<{name: string, flag: string, region: string, population: number}>>} Array of countries with flags
  */
 export const fetchCountriesFlags = async () => {
   try {
-    const response = await fetch(`${API_BASE_URL}/all`, {
-      next: { revalidate: 3600 }, // Revalidate every hour
-    });
+    const response = await fetch(
+      `${API_BASE_URL}/all?fields=name,flags,region,population,capital`,
+      {
+        next: { revalidate: 3600 }, // Revalidate every hour
+      }
+    );
     
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
@@ -67,10 +73,47 @@ export const fetchCountriesFlags = async () => {
       .map((country) => ({
         name: country.name.common,
         flag: country.flags.png,
+        region: country.region,
+        population: country.population,
+        capital: country.capital?.[0] || "N/A",
       }))
       .sort((a, b) => a.name.localeCompare(b.name));
   } catch (error) {
     console.error("Error fetching country flags:", error);
+    return [];
+  }
+};
+
+/**
+ * Fetches countries by region
+ * @param {string} region - The region to filter by
+ * @returns {Promise<Array>} Array of countries in the region
+ */
+export const fetchCountriesByRegion = async (region) => {
+  try {
+    const response = await fetch(
+      `${API_BASE_URL}/region/${encodeURIComponent(region)}?fields=name,flags,region,population,capital`,
+      {
+        next: { revalidate: 3600 },
+      }
+    );
+    
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    
+    const data = await response.json();
+    return data
+      .map((country) => ({
+        name: country.name.common,
+        flag: country.flags.png,
+        region: country.region,
+        population: country.population,
+        capital: country.capital?.[0] || "N/A",
+      }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+  } catch (error) {
+    console.error("Error fetching countries by region:", error);
     return [];
   }
 };
