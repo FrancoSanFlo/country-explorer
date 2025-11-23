@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 
 // Dynamically import the map component to avoid SSR issues
@@ -23,7 +22,7 @@ export default function CountryMap({ countryData }) {
   }
 
   return (
-    <div className="w-full h-96 rounded-lg overflow-hidden shadow-md z-0">
+    <div className="w-full h-96 rounded-lg overflow-hidden shadow-md z-0 relative">
       <MapComponent countryData={countryData} />
     </div>
   );
