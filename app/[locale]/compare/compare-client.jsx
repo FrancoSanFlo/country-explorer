@@ -71,7 +71,7 @@ export default function CompareClient({ initialCountries, locale }) {
   const handleCountrySelect = (countryName) => {
     if (selectedCountries.includes(countryName)) {
       // Remove country if already selected
-      const newSelection = selectedCountries.filter(c => c !== countryName);
+      const newSelection = selectedCountries.filter((c) => c !== countryName);
       setSelectedCountries(newSelection);
       updateURL(newSelection);
     } else if (selectedCountries.length < 2) {
@@ -103,8 +103,12 @@ export default function CompareClient({ initialCountries, locale }) {
 
         {/* Country Selectors */}
         <div className="mb-8">
-          <div className="flex flex-col lg:flex-row gap-6 items-start justify-center">
-            <div className="flex-1 max-w-md">
+          <div className="flex flex-col gap-4 items-stretch justify-center max-w-2xl mx-auto lg:flex-row lg:gap-6">
+            {/* First Country Selector */}
+            <div className="w-full lg:flex-1">
+              <label className="block text-sm font-medium text-primary-700 mb-2">
+                {t("selectFirst")}
+              </label>
               <CountrySelector
                 countries={initialCountries}
                 selectedCountries={selectedCountries}
@@ -114,15 +118,20 @@ export default function CompareClient({ initialCountries, locale }) {
               />
             </div>
 
+            {/* VS Badge - Centered on mobile, between selectors on desktop */}
             {selectedCountries.length >= 1 && (
-              <div className="flex items-center justify-center">
-                <span className="text-primary-600 font-medium px-4 py-2 bg-primary-50 rounded-lg">
+              <div className="flex items-center justify-center lg:items-end lg:pb-2">
+                <span className="text-primary-600 font-bold text-lg px-6 py-2 bg-primary-50 rounded-lg border-2 border-primary-200">
                   {t("vs")}
                 </span>
               </div>
             )}
 
-            <div className="flex-1 max-w-md">
+            {/* Second Country Selector */}
+            <div className="w-full lg:flex-1">
+              <label className="block text-sm font-medium text-primary-700 mb-2">
+                {t("selectSecond")}
+              </label>
               <CountrySelector
                 countries={initialCountries}
                 selectedCountries={selectedCountries}
@@ -133,13 +142,26 @@ export default function CompareClient({ initialCountries, locale }) {
             </div>
           </div>
 
-          {/* Clear and Actions */}
+          {/* Clear Button */}
           {selectedCountries.length > 0 && (
             <div className="flex justify-center items-center mt-6">
               <button
                 onClick={handleClearSelection}
-                className="btn-primary text-sm"
+                className="btn-primary text-sm w-full sm:w-auto"
               >
+                <svg
+                  className="w-4 h-4 mr-2 inline"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M6 18L18 6M6 6l12 12"
+                  />
+                </svg>
                 {t("clearSelection")}
               </button>
             </div>
@@ -164,8 +186,18 @@ export default function CompareClient({ initialCountries, locale }) {
         {error && (
           <div className="text-center py-12">
             <div className="text-red-600 mb-4">
-              <svg className="w-12 h-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              <svg
+                className="w-12 h-12 mx-auto"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
               </svg>
             </div>
             <p className="text-primary-600">{error}</p>
@@ -175,10 +207,7 @@ export default function CompareClient({ initialCountries, locale }) {
         {/* Comparison View */}
         {comparisonData.length === 2 && !loading && !error && (
           <div id="comparison" className="scroll-mt-8">
-            <ComparisonView
-              countries={comparisonData}
-              locale={locale}
-            />
+            <ComparisonView countries={comparisonData} locale={locale} />
           </div>
         )}
 
@@ -186,8 +215,18 @@ export default function CompareClient({ initialCountries, locale }) {
         {selectedCountries.length === 0 && !loading && (
           <div className="text-center py-12">
             <div className="text-primary-400 mb-6">
-              <svg className="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              <svg
+                className="w-16 h-16 mx-auto"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+                />
               </svg>
             </div>
             <h3 className="text-xl font-semibold text-primary-900 mb-2">
@@ -203,8 +242,18 @@ export default function CompareClient({ initialCountries, locale }) {
         {selectedCountries.length === 1 && !loading && (
           <div className="text-center py-12">
             <div className="text-primary-400 mb-6">
-              <svg className="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+              <svg
+                className="w-16 h-16 mx-auto"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M12 6v6m0 0v6m0-6h6m-6 0H6"
+                />
               </svg>
             </div>
             <h3 className="text-xl font-semibold text-primary-900 mb-2">
