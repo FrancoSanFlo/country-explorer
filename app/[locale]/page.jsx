@@ -38,6 +38,13 @@ export async function generateMetadata({ params }) {
       description: t('description'),
       images: ["/og-image.png"],
     },
+    alternates: {
+      canonical: `/${locale}`,
+      languages: {
+        'en': '/en',
+        'es': '/es',
+      },
+    },
     robots: {
       index: true,
       follow: true,

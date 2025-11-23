@@ -51,6 +51,13 @@ export async function generateMetadata({ params }) {
         },
       ],
     },
+    alternates: {
+      canonical: `/${locale}/${countryId}`,
+      languages: {
+        'en': `/en/${countryId}`,
+        'es': `/es/${countryId}`,
+      },
+    },
   };
 }
 
@@ -69,8 +76,36 @@ export default async function CountryDetails({ params }) {
 
   const country = countryData[0];
 
+  // Datos estructurados Schema.org
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Country',
+    name: country.name.common,
+    image: country.flags.png,
+    description: `${country.name.official}. Capital: ${country.capital?.[0]}`,
+    address: {
+      '@type': 'PostalAddress',
+      addressCountry: country.cca2
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: country.latlng?.[0],
+      longitude: country.latlng?.[1]
+    },
+    containsPlace: {
+      '@type': 'City',
+      name: country.capital?.[0]
+    }
+  };
+
   return (
-    <div className="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+    <>
+      {/* Script de Datos Estructurados */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <div className="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         {/* Back Button */}
         <div className="mb-8">
@@ -191,6 +226,7 @@ export default async function CountryDetails({ params }) {
         </div>
       </div>
     </div>
+    </>
   );
 }
 

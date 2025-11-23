@@ -72,13 +72,6 @@ export async function generateMetadata({ params }) {
     verification: {
       google: "google-site-verification-code",
     },
-    alternates: {
-      canonical: "https://country-explorer.vercel.app",
-      languages: {
-        'en': '/en',
-        'es': '/es',
-      },
-    },
     category: "education",
   };
 }
