@@ -108,6 +108,11 @@ export default async function LocaleLayout({ children, params }) {
       <head>
         <link rel="preconnect" href="https://restcountries.com" />
         <link rel="dns-prefetch" href="https://restcountries.com" />
+        <script 
+          async 
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8405133113226454"
+          crossOrigin="anonymous"
+        ></script>
       </head>
       <body className={`${poppins.className} antialiased flex flex-col min-h-screen`}>
         <NextIntlClientProvider messages={messages}>
