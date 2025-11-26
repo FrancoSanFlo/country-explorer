@@ -256,3 +256,53 @@ export const fetchCountriesForRankings = async () => {
     return [];
   }
 };
+
+/**
+ * Fetches detailed information for travel calculator
+ * @param {string} countryName - The country name to search for
+ * @returns {Promise<Object|null>} Country data for travel calculation
+ */
+export const fetchCountryForTravel = async (countryName) => {
+  try {
+    const response = await fetch(
+      `${API_BASE_URL}/name/${encodeURIComponent(countryName)}?fullText=true&fields=name,capital,latlng,timezones,flags`,
+      {
+        next: { revalidate: 3600 },
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const data = await response.json();
+    const country = data[0];
+
+    return {
+      name: country.name.common,
+      capital: country.capital?.[0] || "N/A",
+      latlng: country.latlng || [0, 0],
+      timezone: country.timezones?.[0] || "N/A",
+      flag: country.flags.svg || country.flags.png,
+    };
+  } catch (error) {
+    console.error("Error fetching country for travel:", error);
+    return null;
+  }
+};
+
+/**
+ * Fetches multiple countries for travel calculator
+ * @param {string[]} countryNames - Array of country names
+ * @returns {Promise<Array>} Array of country data for travel
+ */
+export const fetchCountriesForTravel = async (countryNames) => {
+  try {
+    const promises = countryNames.map(name => fetchCountryForTravel(name));
+    const results = await Promise.all(promises);
+    return results.filter(country => country !== null);
+  } catch (error) {
+    console.error("Error fetching countries for travel:", error);
+    return [];
+  }
+};
