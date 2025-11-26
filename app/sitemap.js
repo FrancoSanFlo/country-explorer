@@ -51,6 +51,14 @@ export default async function sitemap() {
       priority: 0.8,
     });
 
+    // Travel calculator page
+    localeUrls.push({
+      url: `${baseUrl}/${locale}/travel`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    });
+
     // Individual country pages
     countries.forEach((country) => {
       localeUrls.push({
