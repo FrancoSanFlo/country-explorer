@@ -58,7 +58,7 @@ export const fetchCountryDetails = async (countryId) => {
 export const fetchCountriesFlags = async () => {
   try {
     const response = await fetch(
-      `${API_BASE_URL}/all?fields=name,flags,region,population,capital`,
+      `${API_BASE_URL}/all?fields=name,flags,region,population,capital,languages`,
       {
         next: { revalidate: 3600 }, // Revalidate every hour
       }
@@ -76,6 +76,7 @@ export const fetchCountriesFlags = async () => {
         region: country.region,
         population: country.population,
         capital: country.capital?.[0] || "N/A",
+        languages: country.languages ? Object.values(country.languages) : [],
       }))
       .sort((a, b) => a.name.localeCompare(b.name));
   } catch (error) {

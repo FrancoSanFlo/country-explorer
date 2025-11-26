@@ -72,6 +72,7 @@
     "searchLabel": "🔍 Search Countries",
     "searchPlaceholder": "Search by name or capital...",
     "filterLabel": "🌍 Filter by Region",
+    "filterLanguageLabel": "🗣️ Filter by Language",
     "all": "All",
     "africa": "Africa",
     "americas": "Americas",
