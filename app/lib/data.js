@@ -306,3 +306,34 @@ export const fetchCountriesForTravel = async (countryNames) => {
     return [];
   }
 };
+
+/**
+ * Fetches country names for a list of country codes
+ * @param {string[]} codes - Array of country codes (alpha-2 or alpha-3)
+ * @returns {Promise<Array<{code: string, name: string}>>} Array of country code and name objects
+ */
+export const fetchCountryNamesByCodes = async (codes) => {
+  if (!codes || codes.length === 0) return [];
+  
+  try {
+    const response = await fetch(
+      `${API_BASE_URL}/alpha?codes=${codes.join(",")}&fields=cca3,name`,
+      {
+        next: { revalidate: 3600 },
+      }
+    );
+
+    if (!response.ok) {
+      return [];
+    }
+
+    const data = await response.json();
+    return data.map(country => ({
+      code: country.cca3,
+      name: country.name.common
+    }));
+  } catch (error) {
+    console.error("Error fetching border countries:", error);
+    return [];
+  }
+};

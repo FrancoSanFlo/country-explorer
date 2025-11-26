@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { fetchCountryDetails } from "../../lib/data";
+import { fetchCountryDetails, fetchCountryNamesByCodes } from "../../lib/data";
 import CountryInfo from "@/components/countryInfo";
 import CountryMap from "@/components/countryMap";
 import Link from "next/link";
@@ -75,6 +75,12 @@ export default async function CountryDetails({ params }) {
   }
 
   const country = countryData[0];
+
+  // OBTENER NOMBRES DE FRONTERAS (Necesario para el link y el tooltip)
+  let borderCountries = [];
+  if (country.borders && country.borders.length > 0) {
+    borderCountries = await fetchCountryNamesByCodes(country.borders);
+  }
 
   // Datos estructurados Schema.org
   const jsonLd = {
@@ -187,7 +193,7 @@ export default async function CountryDetails({ params }) {
         </div>
 
         {/* Neighboring Countries */}
-        {country.borders && country.borders.length > 0 && (
+        {borderCountries.length > 0 && (
           <div className="card p-6 mt-8">
             <h2 className="text-xl font-semibold text-primary-900 mb-6 flex items-center">
               <svg className="w-5 h-5 mr-2 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -196,13 +202,15 @@ export default async function CountryDetails({ params }) {
               {t('neighboringCountries')}
             </h2>
             <div className="flex flex-wrap gap-3">
-              {country.borders.map((border) => (
-                <span
-                  key={border}
-                  className="px-3 py-1.5 bg-primary-100 text-primary-700 rounded-md font-medium border border-primary-200"
+              {borderCountries.map((border) => (
+                <Link
+                  key={border.code}
+                  href={`/${locale}/${encodeURIComponent(border.name.toLowerCase())}`}
+                  title={border.name}
+                  className="px-3 py-1.5 bg-primary-100 text-primary-700 hover:bg-primary-200 hover:text-primary-900 hover:scale-105 transform transition-all duration-200 rounded-md font-medium border border-primary-200 cursor-pointer"
                 >
-                  {border}
-                </span>
+                  {border.code}
+                </Link>
               ))}
             </div>
           </div>
